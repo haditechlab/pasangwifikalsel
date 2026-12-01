@@ -561,6 +561,12 @@
                   <option value="My DIAMOND Gamers 750 Mbps (Rp 777.000/bln)">My DIAMOND Gamers — 750 Mbps (Rp 777.000/bln)</option>
                   <option value="My PLATINUM Gamers 1 Gbps (Rp 999.000/bln)">My PLATINUM Gamers — 1 Gbps (Rp 999.000/bln)</option>
                 </optgroup>
+                <optgroup label="Paket Hemat (Khusus Cluster Spesial)">
+                  <option value="Paket Hemat Ringan 10 Mbps (Rp 127.650/bln)">Paket Hemat Ringan — 10 Mbps (Rp 127.650/bln)</option>
+                  <option value="Paket Hemat Pas 20 Mbps (Rp 138.750/bln)">Paket Hemat Pas — 20 Mbps (Rp 138.750/bln)</option>
+                  <option value="Paket Hemat Favor 30 Mbps (Rp 149.850/bln)">Paket Hemat Favor — 30 Mbps (Rp 149.850/bln)</option>
+                  <option value="Paket Hemat Ekonomis 50 Mbps (Rp 166.500/bln)">Paket Hemat Ekonomis — 50 Mbps (Rp 166.500/bln)</option>
+                </optgroup>
               </select>
             </div>
 
@@ -570,7 +576,7 @@
 
             <button
               type="submit"
-              class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-purple-500 text-white font-extrabold text-sm sm:text-base px-6 py-4 min-h-[52px] rounded-full shadow-lg transition-all cursor-pointer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-green-500 text-white font-extrabold text-sm sm:text-base px-6 py-4 min-h-[52px] rounded-full shadow-lg transition-all cursor-pointer"
             >
               <span>Cek Area via WhatsApp →</span>
             </button>
@@ -678,7 +684,7 @@
                 id="sendCoverageWaBtn"
                 type="button"
                 onclick="sendCoverageToWhatsApp()"
-                class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 min-h-[46px] rounded-full shadow-md transition-all cursor-pointer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 min-h-[46px] rounded-full shadow-md transition-all cursor-pointer"
               >
                 <span>Kirim Lokasi Ini ke WhatsApp Admin</span>
               </button>
@@ -1604,7 +1610,6 @@
     </div>
   </section>
 
-
   <!-- PAKET HEMAT: CLUSTER SPESIAL -->
   <section id="paket-hemat" class="py-14 sm:py-18 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="rounded-3xl border border-lime-200 bg-gradient-to-br from-white via-lime-50 to-lime-50 p-6 sm:p-10 shadow-card-soft">
@@ -1615,25 +1620,41 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
         <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ringan</p><p class="font-display font-extrabold text-3xl text-midnight mt-2">10 Mbps</p><p class="font-display font-black text-xl text-purple-700 mt-3">Rp127.650</p><p class="text-xs text-slate-500">per bulan</p><p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.255/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Ringan','10 Mbps','Rp127.650/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3">Tanya Paket Ini</button>
+          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ringan</p>
+          <p class="font-display font-extrabold text-3xl text-midnight mt-2">10 Mbps</p>
+          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp127.650</p>
+          <p class="text-xs text-slate-500">per bulan</p>
+          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.255/hari</p>
+          <button type="button" onclick="selectPackageWA('Paket Hemat Ringan','10 Mbps','Rp127.650/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
         </article>
         <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Pas</p><p class="font-display font-extrabold text-3xl text-midnight mt-2">20 Mbps</p><p class="font-display font-black text-xl text-purple-700 mt-3">Rp138.750</p><p class="text-xs text-slate-500">per bulan</p><p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.625/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Pas','20 Mbps','Rp138.750/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3">Tanya Paket Ini</button>
+          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Pas</p>
+          <p class="font-display font-extrabold text-3xl text-midnight mt-2">20 Mbps</p>
+          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp138.750</p>
+          <p class="text-xs text-slate-500">per bulan</p>
+          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.625/hari</p>
+          <button type="button" onclick="selectPackageWA('Paket Hemat Pas','20 Mbps','Rp138.750/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
         </article>
         <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Favor</p><p class="font-display font-extrabold text-3xl text-midnight mt-2">30 Mbps</p><p class="font-display font-black text-xl text-purple-700 mt-3">Rp149.850</p><p class="text-xs text-slate-500">per bulan</p><p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.995/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Favor','30 Mbps','Rp149.850/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3">Tanya Paket Ini</button>
+          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Favor</p>
+          <p class="font-display font-extrabold text-3xl text-midnight mt-2">30 Mbps</p>
+          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp149.850</p>
+          <p class="text-xs text-slate-500">per bulan</p>
+          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.995/hari</p>
+          <button type="button" onclick="selectPackageWA('Paket Hemat Favor','30 Mbps','Rp149.850/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
         </article>
         <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ekonomis</p><p class="font-display font-extrabold text-3xl text-midnight mt-2">50 Mbps</p><p class="font-display font-black text-xl text-purple-700 mt-3">Rp166.500</p><p class="text-xs text-slate-500">per bulan</p><p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp5.550/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Ekonomis','50 Mbps','Rp166.500/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3">Tanya Paket Ini</button>
+          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ekonomis</p>
+          <p class="font-display font-extrabold text-3xl text-midnight mt-2">50 Mbps</p>
+          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp166.500</p>
+          <p class="text-xs text-slate-500">per bulan</p>
+          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp5.550/hari</p>
+          <button type="button" onclick="selectPackageWA('Paket Hemat Ekonomis','50 Mbps','Rp166.500/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
         </article>
       </div>
       <div class="mt-7 text-center">
         <p class="text-xs sm:text-sm text-slate-600">Paket Hemat hanya berlaku di Cluster Spesial tertentu. Jika area kamu tidak terdaftar, admin dapat membantu mengecek pilihan paket lain yang tersedia. Nilai per hari merupakan perhitungan harga bulanan dibagi 30 hari.</p>
-        <button type="button" onclick="openWhatsAppGeneral('Halo Hadi, saya masih mempertimbangkan biaya bulanan. Tolong cek apakah alamat saya masuk area Paket Hemat MyRepublic dan bantu rekomendasikan paket yang sesuai budget saya.')" class="mt-4 inline-flex items-center justify-center rounded-full bg-lime-600 hover:bg-lime-700 text-white font-extrabold text-sm px-7 py-4 min-h-[50px] shadow-md">CEK PAKET HEMAT VIA WHATSAPP</button>
+        <button type="button" onclick="openWhatsAppGeneral('Halo Hadi, saya masih mempertimbangkan biaya bulanan. Tolong cek apakah alamat saya masuk area Paket Hemat MyRepublic dan bantu rekomendasikan paket yang sesuai budget saya.')" class="mt-4 inline-flex items-center justify-center rounded-full bg-lime-600 hover:bg-lime-700 text-white font-extrabold text-sm px-7 py-4 min-h-[50px] shadow-md cursor-pointer">CEK PAKET HEMAT VIA WHATSAPP</button>
       </div>
     </div>
   </section>
@@ -1679,7 +1700,7 @@
           </ul>
           <button
             type="button"
-            onclick="openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: D6305858), saya ingin cek area pemasangan WiFi MyRepublic.')"
+            onclick="openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: D6305858),\nsaya ingin cek area pemasangan WiFi MyRepublic.')"
             class="inline-flex items-center gap-2 text-limebtn hover:underline font-display font-extrabold text-lg cursor-pointer"
           >
             <span>0813-4753-6097</span>
@@ -1692,10 +1713,23 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-300/70 text-center sm:text-left">
         <p>© 2026 PasangWiFiKalsel — Tim Penjualan MyRepublic Kalimantan Selatan. | WhatsApp: 0813-4753-6097</p>
-        <p>Harga dan promo mengikuti ketentuan yang berlaku.</p>
+        <p>Harga Promo Desember Ceria 2026 sudah termasuk PPN 11%. Syarat dan ketentuan berlaku.</p>
       </div>
     </div>
   </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button
+    type="button"
+    aria-label="Chat WhatsApp Admin PasangWiFiKalsel"
+    onclick="openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: D6305858),\nsaya ingin cek area dan tanya paket WiFi MyRepublic.')"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 inline-flex items-center gap-2.5 bg-wa hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-3.5 min-h-[48px] rounded-full shadow-2xl transition-transform hover:scale-105 cursor-pointer"
+  >
+    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.87-9.87 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+    <span>Chat WhatsApp</span>
+  </button>
 
   <!-- APPLICATION LOGIC -->
   <script>
@@ -1711,19 +1745,39 @@
       return String(str).replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
     }
 
+    function getUtmFooter() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const source = sanitizeText(params.get('utm_source'), 60);
+        const medium = sanitizeText(params.get('utm_medium'), 60);
+        const campaign = sanitizeText(params.get('utm_campaign'), 80);
+        const parts = [];
+        if (source) parts.push('source=' + source);
+        if (medium) parts.push('medium=' + medium);
+        if (campaign) parts.push('campaign=' + campaign);
+        return parts.length > 0 ? '\n\n[Ref: ' + parts.join(' | ') + ']' : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
     function openWhatsAppGeneral(message) {
-      const cleanMessage = sanitizeText(message, 1800);
-      const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(cleanMessage);
+      const cleanMessage = String(message || '').trim();
+      const fullText = cleanMessage + getUtmFooter();
+      const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(fullText);
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function selectPackageWA(pkgName, speed, price) {
-      const msg =
-        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '), saya tertarik dengan paket Promo Desember Ceria MyRepublic berikut:\n\n' +
-        '• Paket: *' + pkgName + '*\n' +
-        '• Kecepatan: *' + speed + '*\n' +
-        '• Harga Promo: *' + price + '*\n\n' +
-        'Mohon bantu cek area dan info S&K pemasangan di alamat saya.';
+      const msg = [
+        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
+        'saya tertarik dengan paket MyRepublic berikut:',
+        '• Paket: *' + pkgName + '*',
+        '• Kecepatan: *' + speed + '*',
+        '• Harga (inc. PPN 11%): *' + price + '*',
+        '',
+        'Mohon bantu cek area dan info S&K pemasangan di alamat saya.'
+      ].join('\n');
       openWhatsAppGeneral(msg);
     }
 
@@ -1947,7 +2001,7 @@
           ACTIVE_CLUSTERS = parsed;
           if (dot) {
             dot.classList.remove('bg-lime-400');
-            dot.classList.add('bg-lime-500');
+            dot.classList.add('bg-emerald-500');
           }
           if (txt) {
             txt.textContent = 'Database area terhubung (' + parsed.length + ' titik area Kalsel)';
@@ -1988,7 +2042,7 @@
       });
 
       if (directoryCountBadge) {
-        directoryCountBadge.textContent = 'Ditemukan ' + filtered.length + ' titik area tercover';
+        directoryCountBadge.textContent = 'Ditemukan ' + filtered.length + ' titik area dalam database';
       }
 
       const slice = filtered.slice(0, dirVisibleLimit);
@@ -2017,7 +2071,7 @@
         const tagEl = document.createElement('span');
         tagEl.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold ' +
           (isSpecial ? 'bg-lime-100 text-lime-800' : 'bg-purple-100 text-purple-800');
-        tagEl.textContent = isSpecial ? 'PAKET HEMAT' : 'PAKET REGULER';
+        tagEl.textContent = isSpecial ? 'CLUSTER SPESIAL' : 'TERCOVER';
 
         cardBtn.appendChild(textWrap);
         cardBtn.appendChild(tagEl);
@@ -2085,9 +2139,7 @@
 
       let matches = ACTIVE_CLUSTERS.filter(function (item) {
         const cityMatch = (selectedCity === 'ALL') || (item.city === selectedCity);
-        const normalizedQuery = query.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-        const normalizedName = item.name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ');
-        const textMatch = !normalizedQuery || normalizedName.includes(normalizedQuery) || item.city.toLowerCase().includes(normalizedQuery);
+        const textMatch = !query || item.name.toLowerCase().includes(query) || item.city.toLowerCase().includes(query);
         return cityMatch && textMatch;
       });
 
@@ -2127,7 +2179,7 @@
         const badgeEl = document.createElement('span');
         badgeEl.className = 'shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold ' +
           (isSpecial ? 'bg-lime-100 text-lime-800' : 'bg-purple-100 text-purple-800');
-        badgeEl.textContent = isSpecial ? 'PAKET HEMAT' : 'PAKET REGULER';
+        badgeEl.textContent = isSpecial ? 'CLUSTER SPESIAL' : 'TERCOVER';
 
         btn.appendChild(leftWrap);
         btn.appendChild(badgeEl);
@@ -2158,11 +2210,11 @@
 
       if (!typedArea && selectedCity === 'ALL') {
         currentDetectionStatus = 'Menunggu input lokasi';
-        resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-100 text-lime-800';
+        resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
         resultBadge.textContent = '⚠️ Isi Nama Area / Kota';
         resultTitle.textContent = 'Silakan Pilih Kota atau Ketik Nama Perumahan Kamu';
-        resultDesc.textContent = 'Ketik nama perumahan/jalan di kolom sebelah kiri, atau langsung isi Form Cek Area untuk dibantu admin via WhatsApp.';
-        coverageResultCard.className = 'rounded-2xl border-2 border-lime-300 bg-lime-50/40 p-5 sm:p-6 flex flex-col justify-between shadow-sm';
+        resultDesc.textContent = 'Ketik nama perumahan/jalan di kolom di atas, atau langsung isi Form Cek Area untuk dibantu admin via WhatsApp.';
+        coverageResultCard.className = 'rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 sm:p-6 flex flex-col justify-between shadow-sm';
         if (shouldScroll) {
           clusterInput.focus();
           coverageResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2206,18 +2258,18 @@
       if (exactMatch) {
         summaryCity.textContent = exactMatch.city;
         if (exactMatch.status === 'SPECIAL') {
-          currentDetectionStatus = 'TERDAFTAR DI KATEGORI CLUSTER PAKET HEMAT';
+          currentDetectionStatus = 'CLUSTER SPESIAL (Opsi Paket Hemat & Reguler Tersedia)';
           resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-lime-100 text-lime-800';
-          resultBadge.textContent = 'PAKET HEMAT TERSEDIA DI DAFTAR AREA';
-          resultTitle.textContent = 'Area Ini Terdaftar pada Kategori Paket Hemat';
-          resultDesc.textContent = 'Nama area "' + exactMatch.name + '" (' + exactMatch.city + ') tercantum dalam daftar Cluster Spesial. Kamu dapat mempertimbangkan Paket Hemat mulai Rp 127.650/bln. Hasil database ini belum memastikan titik ODP atau kelayakan pemasangan; konfirmasi alamat lengkap melalui WhatsApp.';
+          resultBadge.textContent = '✅ CLUSTER SPESIAL TERCOVER';
+          resultTitle.textContent = 'Masuk Area Cluster Spesial — Paket Hemat & Reguler Tersedia';
+          resultDesc.textContent = 'Lokasi "' + exactMatch.name + '" (' + exactMatch.city + ') masuk kategori Cluster Spesial (bisa pilih Paket Hemat mulai Rp 127.650/bln maupun Paket Reguler NEO–ULTRA). Konfirmasi titik ODP bersama admin via WhatsApp.';
           coverageResultCard.className = 'rounded-2xl border-2 border-lime-400 bg-gradient-to-br from-lime-50/70 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
         } else {
-          currentDetectionStatus = 'TERDAFTAR DI KATEGORI PAKET REGULER';
+          currentDetectionStatus = 'TERCOVER FIBER (Promo Desember Ceria Tersedia)';
           resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800';
-          resultBadge.textContent = 'PAKET REGULER DI DAFTAR AREA';
-          resultTitle.textContent = 'Area Ini Terdaftar pada Kategori Paket Reguler';
-          resultDesc.textContent = 'Nama area "' + exactMatch.name + '" (' + exactMatch.city + ') tercantum dalam daftar area paket reguler. Ketersediaan titik ODP dan kelayakan pemasangan tetap perlu dikonfirmasi berdasarkan alamat lengkap melalui WhatsApp.';
+          resultBadge.textContent = '✅ JARINGAN FIBER TERSEDIA';
+          resultTitle.textContent = 'Area Tercover Fiber Optic — Paket Desember Ceria Tersedia';
+          resultDesc.textContent = 'Lokasi "' + exactMatch.name + '" (' + exactMatch.city + ') sudah dalam jangkauan jaringan MyRepublic. Admin siap bantu cek titik tiang ODP terdekat.';
           coverageResultCard.className = 'rounded-2xl border-2 border-purple-400 bg-gradient-to-br from-purple-50/70 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
         }
       } else {
@@ -2225,7 +2277,7 @@
         resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800';
         resultBadge.textContent = '🔍 PERLU CEK TITIK ODP';
         resultTitle.textContent = 'Siap Dibantu Cek Titik Tiang ODP di Alamat Kamu';
-        resultDesc.textContent = 'Lokasi "' + typedArea + '" belum ada di daftar ringkas ini. Silakan kirim ke WhatsApp agar admin cek langsung di peta jaringan resmi MyRepublic.';
+        resultDesc.textContent = 'Nama lokasi "' + typedArea + '" belum ada di daftar ringkas ini. Silakan kirim ke WhatsApp agar admin cek langsung di peta jaringan resmi MyRepublic.';
         coverageResultCard.className = 'rounded-2xl border-2 border-purple-300 bg-gradient-to-br from-purple-50/60 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
       }
 
@@ -2270,12 +2322,15 @@
     function sendCoverageToWhatsApp() {
       const city = citySelect.value === 'ALL' ? summaryCity.textContent : citySelect.value;
       const area = clusterInput.value.trim() || '(Belum diisi - mohon bantu cek lokasi saya)';
-      const msg =
-        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '), saya ingin cek ketersediaan jaringan WiFi MyRepublic:\n\n' +
-        '• Wilayah: *' + city + '*\n' +
-        '• Nama Cluster / Alamat: *' + area + '*\n' +
-        '• Status Pencarian: *' + currentDetectionStatus + '*\n\n' +
-        'Mohon bantu cek titik ODP dan info paket yang tersedia di lokasi saya.';
+      const msg = [
+        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
+        'saya ingin cek ketersediaan jaringan WiFi MyRepublic:',
+        '• Wilayah: *' + city + '*',
+        '• Nama Cluster / Alamat: *' + area + '*',
+        '• Status Pencarian: *' + currentDetectionStatus + '*',
+        '',
+        'Mohon bantu cek titik ODP dan info paket yang tersedia di lokasi saya.'
+      ].join('\n');
       openWhatsAppGeneral(msg);
     }
 
@@ -2291,13 +2346,16 @@
         const alamat = sanitizeText(document.getElementById('alamat').value, 160);
         const paket = sanitizeText(document.getElementById('paketMinat').value, 100);
 
-        const msg =
-          'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '), saya mau cek area pemasangan WiFi MyRepublic:\n\n' +
-          '• Nama: *' + nama + '*\n' +
-          '• No WhatsApp: *' + wa + '*\n' +
-          '• Alamat / Perumahan: *' + alamat + '*\n' +
-          '• Paket Diminati: *' + paket + '*\n\n' +
-          'Mohon bantu cek jangkauan di alamat saya.';
+        const msg = [
+          'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
+          'saya mau cek area pemasangan WiFi MyRepublic:',
+          '• Nama: *' + nama + '*',
+          '• No WhatsApp: *' + wa + '*',
+          '• Alamat / Perumahan: *' + alamat + '*',
+          '• Paket Diminati: *' + paket + '*',
+          '',
+          'Mohon bantu cek jangkauan di alamat saya.'
+        ].join('\n');
 
         openWhatsAppGeneral(msg);
       });
