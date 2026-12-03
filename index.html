@@ -126,6 +126,32 @@
     details > summary::-webkit-details-marker {
       display: none;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 3D Carousel Paket Hemat */
+    .carousel-3d-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .card-3d-item {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    /* 3D Interactive Tilt Cards untuk Paket Reguler & My Gamers */
+    .tilt-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-3d-inner {
+      transform: translateZ(18px);
+    }
   </style>
 
   <!-- Structured Data: WebSite (Site Name), SiteNavigationElement (Sitelinks), LocalBusiness & FAQPage -->
@@ -566,6 +592,7 @@
                   <option value="Paket Hemat Pas 20 Mbps (Rp 138.750/bln)">Paket Hemat Pas — 20 Mbps (Rp 138.750/bln)</option>
                   <option value="Paket Hemat Favor 30 Mbps (Rp 149.850/bln)">Paket Hemat Favor — 30 Mbps (Rp 149.850/bln)</option>
                   <option value="Paket Hemat Ekonomis 50 Mbps (Rp 166.500/bln)">Paket Hemat Ekonomis — 50 Mbps (Rp 166.500/bln)</option>
+                  <option value="Paket Sahabat 75 Mbps (Rp 205.350/bln)">Paket Sahabat — 75 Mbps (Rp 205.350/bln)</option>
                 </optgroup>
               </select>
             </div>
@@ -795,14 +822,14 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         <!-- 1. NEO (BEST SELLER) -->
-        <div class="gradient-border-card best-seller-card p-6 flex flex-col justify-between shadow-best-seller relative">
+        <div class="gradient-border-card tilt-3d-card best-seller-card p-6 flex flex-col justify-between shadow-best-seller relative">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
             <span class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-lime-500 to-lime-600 shadow-md whitespace-nowrap">
               🏆 PALING HEMAT &amp; LARIS
             </span>
           </div>
 
-          <div class="pt-2">
+          <div class="pt-2 tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-lime-800 bg-lime-100 px-2.5 py-1 rounded-full">Internet Reguler</span>
               <span class="text-xs font-semibold text-slate-500">1 – 6 / 8 Device</span>
@@ -834,14 +861,14 @@
         </div>
 
         <!-- 2. VELO (RECOMMENDED) -->
-        <div class="gradient-border-card recommended-card p-6 flex flex-col justify-between shadow-recommended relative">
+        <div class="gradient-border-card tilt-3d-card recommended-card p-6 flex flex-col justify-between shadow-recommended relative">
           <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
             <span class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 to-purple-600 shadow-md whitespace-nowrap">
               ⭐ RECOMMENDED KELUARGA
             </span>
           </div>
 
-          <div class="pt-2">
+          <div class="pt-2 tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2.5 py-1 rounded-full">Internet Reguler</span>
               <span class="text-xs font-semibold text-slate-500">5 – 10 / 12 Device</span>
@@ -873,8 +900,8 @@
         </div>
 
         <!-- 3. NEXUS -->
-        <div class="gradient-border-card p-6 flex flex-col justify-between shadow-card-soft">
-          <div>
+        <div class="gradient-border-card tilt-3d-card p-6 flex flex-col justify-between shadow-card-soft">
+          <div class="tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full">Internet Reguler</span>
               <span class="text-xs font-semibold text-slate-500">8 – 15 Device</span>
@@ -906,8 +933,8 @@
         </div>
 
         <!-- 4. PRIME -->
-        <div class="gradient-border-card p-6 flex flex-col justify-between shadow-card-soft">
-          <div>
+        <div class="gradient-border-card tilt-3d-card p-6 flex flex-col justify-between shadow-card-soft">
+          <div class="tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full">High Speed</span>
               <span class="text-xs font-semibold text-slate-500">10 – 15+ Device</span>
@@ -939,8 +966,8 @@
         </div>
 
         <!-- 5. WONDER -->
-        <div class="gradient-border-card p-6 flex flex-col justify-between shadow-card-soft">
-          <div>
+        <div class="gradient-border-card tilt-3d-card p-6 flex flex-col justify-between shadow-card-soft">
+          <div class="tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full">Ultra Speed</span>
               <span class="text-xs font-semibold text-slate-500">15 – 25+ Device</span>
@@ -972,8 +999,8 @@
         </div>
 
         <!-- 6. ULTRA -->
-        <div class="gradient-border-card p-6 flex flex-col justify-between shadow-card-soft bg-gradient-to-b from-slate-50 to-white">
-          <div>
+        <div class="gradient-border-card tilt-3d-card p-6 flex flex-col justify-between shadow-card-soft bg-gradient-to-b from-slate-50 to-white">
+          <div class="tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-200 px-2.5 py-1 rounded-full">Gigabit Fiber</span>
               <span class="text-xs font-semibold text-slate-500">20 – 30+ Device</span>
@@ -1030,8 +1057,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
           <!-- 1. My Gamers Up To 350 Mbps -->
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cyan-400/30 p-5 flex flex-col justify-between">
-            <div>
+          <div class="tilt-3d-card rounded-2xl bg-white/10 backdrop-blur-md border border-cyan-400/30 p-5 flex flex-col justify-between shadow-lg">
+            <div class="tilt-3d-inner">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-cyan-400 text-slate-950">MY GAMERS 350</span>
                 <span class="text-[11px] font-semibold text-cyan-200">8 – 15 Device</span>
@@ -1064,8 +1091,8 @@
           </div>
 
           <!-- 2. My Gamers GOLD 500 Mbps -->
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-lime-400/40 p-5 flex flex-col justify-between">
-            <div>
+          <div class="tilt-3d-card rounded-2xl bg-white/10 backdrop-blur-md border border-lime-400/40 p-5 flex flex-col justify-between shadow-lg">
+            <div class="tilt-3d-inner">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-lime-400 to-lime-500 text-slate-950">MY GAMERS GOLD</span>
                 <span class="text-[11px] font-semibold text-lime-200">10 – 20 Device</span>
@@ -1098,8 +1125,8 @@
           </div>
 
           <!-- 3. My DIAMOND Gamers 750 Mbps -->
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-purple-300/40 p-5 flex flex-col justify-between">
-            <div>
+          <div class="tilt-3d-card rounded-2xl bg-white/10 backdrop-blur-md border border-purple-300/40 p-5 flex flex-col justify-between shadow-lg">
+            <div class="tilt-3d-inner">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-purple-300 to-purple-300 text-slate-950">MY DIAMOND</span>
                 <span class="text-[11px] font-semibold text-purple-200">15 – 25+ Device</span>
@@ -1132,8 +1159,8 @@
           </div>
 
           <!-- 4. My PLATINUM Gamers 1 Gbps -->
-          <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-purple-400/40 p-5 flex flex-col justify-between">
-            <div>
+          <div class="tilt-3d-card rounded-2xl bg-white/10 backdrop-blur-md border border-purple-400/40 p-5 flex flex-col justify-between shadow-lg">
+            <div class="tilt-3d-inner">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-purple-400 to-purple-300 text-slate-950">MY PLATINUM</span>
                 <span class="text-[11px] font-semibold text-purple-200">20 – 30+ Device</span>
@@ -1618,42 +1645,136 @@
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-midnight">Masih Mau Internet, tapi Budget Harus Tetap Aman?</h2>
         <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">Tidak semua kebutuhan internet harus memakai paket berkecepatan tinggi. Kalau prioritasmu adalah menjaga pengeluaran bulanan, pertimbangkan Paket Hemat dan pilih kecepatan sesuai aktivitas di rumah. Paket ini hanya tersedia di Cluster Spesial tertentu.</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-        <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ringan</p>
-          <p class="font-display font-extrabold text-3xl text-midnight mt-2">10 Mbps</p>
-          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp127.650</p>
-          <p class="text-xs text-slate-500">per bulan</p>
-          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.255/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Ringan','10 Mbps','Rp127.650/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
-        </article>
-        <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Pas</p>
-          <p class="font-display font-extrabold text-3xl text-midnight mt-2">20 Mbps</p>
-          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp138.750</p>
-          <p class="text-xs text-slate-500">per bulan</p>
-          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.625/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Pas','20 Mbps','Rp138.750/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
-        </article>
-        <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Favor</p>
-          <p class="font-display font-extrabold text-3xl text-midnight mt-2">30 Mbps</p>
-          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp149.850</p>
-          <p class="text-xs text-slate-500">per bulan</p>
-          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp4.995/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Favor','30 Mbps','Rp149.850/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
-        </article>
-        <article class="rounded-2xl bg-white border border-lime-100 p-5 text-center shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ekonomis</p>
-          <p class="font-display font-extrabold text-3xl text-midnight mt-2">50 Mbps</p>
-          <p class="font-display font-black text-xl text-purple-700 mt-3">Rp166.500</p>
-          <p class="text-xs text-slate-500">per bulan</p>
-          <p class="mt-1 inline-block rounded-full bg-lime-100 px-2.5 py-1 text-[11px] font-bold text-slate-800">Setara Rp5.550/hari</p>
-          <button type="button" onclick="selectPackageWA('Paket Hemat Ekonomis','50 Mbps','Rp166.500/bln')" class="mt-4 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 cursor-pointer">Tanya Paket Ini</button>
-        </article>
+
+      <!-- Slider Controls & Container -->
+      <div class="relative mt-8">
+        <!-- Desktop Left/Right Buttons -->
+        <div class="hidden sm:flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5" id="paketHematDots"></div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="slidePaketHemat(-1)"
+              aria-label="Geser Paket Hemat ke Kiri"
+              class="w-10 h-10 rounded-full bg-white hover:bg-midnight text-midnight hover:text-white border border-lime-300 shadow-sm flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="slidePaketHemat(1)"
+              aria-label="Geser Paket Hemat ke Kanan"
+              class="w-10 h-10 rounded-full bg-white hover:bg-midnight text-midnight hover:text-white border border-lime-300 shadow-sm flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Swipe Hint -->
+        <p class="sm:hidden text-[11px] font-semibold text-lime-800 text-center mb-2.5">
+          ← Geser kiri atau kanan untuk melihat pilihan paket →
+        </p>
+
+        <!-- 3D Horizontal Carousel Track (Paket Sahabat di Tengah - Index 2) -->
+        <div class="carousel-3d-stage py-4">
+          <div
+            id="paketHematSlider"
+            class="flex items-center gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-[10%] sm:px-[28%] lg:px-[34%] py-3"
+          >
+            <!-- 1. Ringan -->
+            <article data-slide-idx="0" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ringan</p>
+                <p class="font-display font-extrabold text-3xl text-midnight mt-2">10 Mbps</p>
+                <p class="font-display font-black text-2xl text-purple-700 mt-3">Rp127.650</p>
+                <p class="text-xs text-slate-500">per bulan</p>
+                <div class="mt-3 rounded-2xl bg-purple-50 border border-purple-100 px-3 py-2 text-[11px] text-purple-900">
+                  <span class="font-extrabold block text-purple-700">Add-On Upgrade Speed:</span>
+                  <span>Tambah <strong>+Rp5.550/bln</strong> jadi <strong>20 Mbps</strong></span>
+                  <span class="block text-[10px] text-slate-500 mt-0.5">(Sudah termasuk PPN 11%)</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectPackageWA('Paket Hemat Ringan (Opsi Add-On 20 Mbps)','10 Mbps','Rp127.650/bln (Add-on +Rp5.550/bln jadi 20 Mbps inc. PPN)')" class="mt-5 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 shadow-md cursor-pointer">Tanya Paket Ini</button>
+            </article>
+
+            <!-- 2. Pas -->
+            <article data-slide-idx="1" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Pas</p>
+                <p class="font-display font-extrabold text-3xl text-midnight mt-2">20 Mbps</p>
+                <p class="font-display font-black text-2xl text-purple-700 mt-3">Rp138.750</p>
+                <p class="text-xs text-slate-500">per bulan</p>
+                <div class="mt-3 rounded-2xl bg-purple-50 border border-purple-100 px-3 py-2 text-[11px] text-purple-900">
+                  <span class="font-extrabold block text-purple-700">Add-On Upgrade Speed:</span>
+                  <span>Tambah <strong>+Rp5.550/bln</strong> jadi <strong>30 Mbps</strong></span>
+                  <span class="block text-[10px] text-slate-500 mt-0.5">(Sudah termasuk PPN 11%)</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectPackageWA('Paket Hemat Pas (Opsi Add-On 30 Mbps)','20 Mbps','Rp138.750/bln (Add-on +Rp5.550/bln jadi 30 Mbps inc. PPN)')" class="mt-5 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 shadow-md cursor-pointer">Tanya Paket Ini</button>
+            </article>
+
+            <!-- 3. Paket Sahabat (TENGAH / CENTER) -->
+            <article data-slide-idx="2" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[285px] sm:w-[290px] rounded-3xl bg-gradient-to-b from-purple-50 via-white to-lime-50/40 border-2 border-purple-500 p-6 text-center shadow-2xl flex flex-col justify-between relative cursor-pointer">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-purple-600 text-white shadow">
+                  ★ PILIHAN FAVORIT
+                </span>
+              </div>
+              <div class="pt-1">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Paket Sahabat</p>
+                <p class="font-display font-extrabold text-3xl sm:text-4xl text-midnight mt-2">75 Mbps</p>
+                <p class="font-display font-black text-2xl text-purple-800 mt-3">Rp205.350</p>
+                <p class="text-xs text-slate-500">per bulan</p>
+                <div class="mt-3 rounded-2xl bg-white/90 border border-purple-200 px-3 py-2 text-[11px] text-slate-700">
+                  <span class="font-bold text-purple-700 block">Kecepatan Tinggi Hemat</span>
+                  <span>Sudah termasuk PPN 11%</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectPackageWA('Paket Sahabat','75 Mbps','Rp205.350/bln')" class="mt-5 w-full rounded-full bg-gradient-to-r from-purple-700 to-purple-600 hover:opacity-95 text-white font-extrabold text-xs py-3.5 shadow-lg cursor-pointer">Tanya Paket Ini</button>
+            </article>
+
+            <!-- 4. Favor -->
+            <article data-slide-idx="3" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Favor</p>
+                <p class="font-display font-extrabold text-3xl text-midnight mt-2">30 Mbps</p>
+                <p class="font-display font-black text-2xl text-purple-700 mt-3">Rp149.850</p>
+                <p class="text-xs text-slate-500">per bulan</p>
+                <div class="mt-3 rounded-2xl bg-purple-50 border border-purple-100 px-3 py-2 text-[11px] text-purple-900">
+                  <span class="font-extrabold block text-purple-700">Add-On Upgrade Speed:</span>
+                  <span>Tambah <strong>+Rp12.333/bln</strong> jadi <strong>50 Mbps</strong></span>
+                  <span class="block text-[10px] text-slate-500 mt-0.5">(Sudah termasuk PPN 11%)</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectPackageWA('Paket Hemat Favor (Opsi Add-On 50 Mbps)','30 Mbps','Rp149.850/bln (Add-on +Rp12.333/bln jadi 50 Mbps inc. PPN)')" class="mt-5 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 shadow-md cursor-pointer">Tanya Paket Ini</button>
+            </article>
+
+            <!-- 5. Ekonomis -->
+            <article data-slide-idx="4" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ekonomis</p>
+                <p class="font-display font-extrabold text-3xl text-midnight mt-2">50 Mbps</p>
+                <p class="font-display font-black text-2xl text-purple-700 mt-3">Rp166.500</p>
+                <p class="text-xs text-slate-500">per bulan</p>
+                <div class="mt-3 rounded-2xl bg-purple-50 border border-purple-100 px-3 py-2 text-[11px] text-purple-900">
+                  <span class="font-extrabold block text-purple-700">Add-On Upgrade Speed:</span>
+                  <span>Tambah <strong>+Rp12.333/bln</strong> jadi <strong>75 Mbps</strong></span>
+                  <span class="block text-[10px] text-slate-500 mt-0.5">(Sudah termasuk PPN 11%)</span>
+                </div>
+              </div>
+              <button type="button" onclick="selectPackageWA('Paket Hemat Ekonomis (Opsi Add-On 75 Mbps)','50 Mbps','Rp166.500/bln (Add-on +Rp12.333/bln jadi 75 Mbps inc. PPN)')" class="mt-5 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 shadow-md cursor-pointer">Tanya Paket Ini</button>
+            </article>
+          </div>
+        </div>
       </div>
+
       <div class="mt-7 text-center">
-        <p class="text-xs sm:text-sm text-slate-600">Paket Hemat hanya berlaku di Cluster Spesial tertentu. Jika area kamu tidak terdaftar, admin dapat membantu mengecek pilihan paket lain yang tersedia. Nilai per hari merupakan perhitungan harga bulanan dibagi 30 hari.</p>
+        <p class="text-xs sm:text-sm text-slate-600">Paket Hemat hanya berlaku di Cluster Spesial tertentu. Seluruh harga paket dan add-on upgrade speed di atas sudah termasuk PPN 11%. Jika area kamu tidak terdaftar, admin dapat membantu mengecek pilihan paket lain yang tersedia.</p>
         <button type="button" onclick="openWhatsAppGeneral('Halo Hadi, saya masih mempertimbangkan biaya bulanan. Tolong cek apakah alamat saya masuk area Paket Hemat MyRepublic dan bantu rekomendasikan paket yang sesuai budget saya.')" class="mt-4 inline-flex items-center justify-center rounded-full bg-lime-600 hover:bg-lime-700 text-white font-extrabold text-sm px-7 py-4 min-h-[50px] shadow-md cursor-pointer">CEK PAKET HEMAT VIA WHATSAPP</button>
       </div>
     </div>
@@ -1781,585 +1902,135 @@
       openWhatsAppGeneral(msg);
     }
 
+    let currentPaketHematIdx = 2; // Default tengah: Paket Sahabat (75 Mbps)
+
+    function updatePaketHemat3D() {
+      const slider = document.getElementById('paketHematSlider');
+      if (!slider) return;
+      const cards = Array.from(slider.querySelectorAll('article'));
+      if (cards.length === 0) return;
+
+      const sliderRect = slider.getBoundingClientRect();
+      const sliderCenter = sliderRect.left + sliderRect.width / 2;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      cards.forEach(function (card, idx) {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const offset = (cardCenter - sliderCenter) / (rect.width || 270);
+        const absOffset = Math.abs(offset);
+
+        if (absOffset < closestDist) {
+          closestDist = absOffset;
+          closestIdx = idx;
+        }
+
+        const clamped = Math.max(-2.2, Math.min(2.2, offset));
+        const scale = Math.max(0.84, 1 - absOffset * 0.1);
+        const rotateY = -clamped * 16;
+        const translateZ = -absOffset * 38;
+        const opacity = Math.max(0.55, 1 - absOffset * 0.25);
+
+        card.style.transform =
+          'perspective(1100px) translateZ(' + translateZ.toFixed(1) + 'px) rotateY(' + rotateY.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.opacity = opacity.toFixed(2);
+        card.style.zIndex = String(20 - Math.round(absOffset * 5));
+      });
+
+      currentPaketHematIdx = closestIdx;
+
+      const dotsWrap = document.getElementById('paketHematDots');
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('button').forEach(function (dot, idx) {
+          if (idx === closestIdx) {
+            dot.className = 'w-6 h-2.5 rounded-full bg-purple-700 transition-all cursor-pointer';
+          } else {
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-lime-300 hover:bg-purple-400 transition-all cursor-pointer';
+          }
+        });
+      }
+    }
+
+    function goToPaketHematSlide(index, smooth) {
+      const slider = document.getElementById('paketHematSlider');
+      if (!slider) return;
+      const cards = slider.querySelectorAll('article');
+      if (cards.length === 0) return;
+      const targetIdx = Math.max(0, Math.min(cards.length - 1, index));
+      const targetCard = cards[targetIdx];
+      const targetLeft = targetCard.offsetLeft - (slider.clientWidth - targetCard.offsetWidth) / 2;
+      slider.scrollTo({
+        left: targetLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+
+    function slidePaketHemat(direction) {
+      goToPaketHematSlide(currentPaketHematIdx + direction, true);
+    }
+
+    (function initPaketHematCarousel() {
+      const slider = document.getElementById('paketHematSlider');
+      const dotsWrap = document.getElementById('paketHematDots');
+      if (!slider) return;
+      const cards = Array.from(slider.querySelectorAll('article'));
+
+      if (dotsWrap) {
+        cards.forEach(function (_, idx) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Pilih slide paket ' + (idx + 1));
+          dot.addEventListener('click', function () {
+            goToPaketHematSlide(idx, true);
+          });
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('button')) return;
+          if (idx !== currentPaketHematIdx) {
+            goToPaketHematSlide(idx, true);
+          }
+        });
+      });
+
+      slider.addEventListener('scroll', updatePaketHemat3D, { passive: true });
+      window.addEventListener('resize', function () {
+        goToPaketHematSlide(currentPaketHematIdx, false);
+        updatePaketHemat3D();
+      });
+
+      requestAnimationFrame(function () {
+        goToPaketHematSlide(2, false);
+        updatePaketHemat3D();
+      });
+    })();
+
+    // =========================================================================
+    // 1B. EFEK 3D INTERAKTIF PADA KARTU PAKET REGULER & MY GAMERS
+    // =========================================================================
+    (function initPackageCards3D() {
+      const tiltCards = document.querySelectorAll('.tilt-3d-card');
+      tiltCards.forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = x * 12;
+          const rotateX = -y * 12;
+          card.style.transform =
+            'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-6px) scale(1.015)';
+        });
+
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+        });
+      });
+    })();
+
     // =========================================================================
     // 2. MOBILE MENU & PACKAGE FILTER TABS
-    // =========================================================================
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', function () {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
-      });
-      mobileMenu.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          mobileMenu.classList.add('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    const pkgTabs = document.querySelectorAll('.pkg-tab');
-    const groupReguler = document.getElementById('group-reguler');
-    const groupGamer = document.getElementById('group-gamer');
-
-    pkgTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        pkgTabs.forEach(function (t) {
-          t.classList.remove('bg-midnight', 'text-white');
-          t.classList.add('text-slate-600');
-        });
-        tab.classList.add('bg-midnight', 'text-white');
-        tab.classList.remove('text-slate-600');
-
-        const filter = tab.getAttribute('data-filter');
-        if (filter === 'all') {
-          groupReguler.classList.remove('hidden');
-          groupGamer.classList.remove('hidden');
-        } else if (filter === 'reguler') {
-          groupReguler.classList.remove('hidden');
-          groupGamer.classList.add('hidden');
-        } else if (filter === 'gamer') {
-          groupReguler.classList.add('hidden');
-          groupGamer.classList.remove('hidden');
-        }
-      });
-    });
-
-    // =========================================================================
-    // 3. DATABASE CLUSTER & SINKRONISASI GOOGLE SHEETS CSV
-    // =========================================================================
-    const FALLBACK_CLUSTERS = [
-      { name: 'PERUMAHAN MAHKOTA RIDILLA 7 CLUSTER 1 MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN MAHKOTA RIDILLA 7 CLUSTER 2 MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'BINCAU RT 09 MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN KEBUN SERAI MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN KEBUN SERAI PERMAI MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN LUTFIA TUNGGAL MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN PESONA BINCAU MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN ARWANA RESIDENCE 15 MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN BINCAU INDAH 1 & 3 MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN MAHKOTA RIDILLA MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN BINCAU PERMAI MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PERUMAHAN SEKUMPUL PERMAI MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'SEI KITANO ASTAMBUL', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'SUNGAI BATANG MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PEJAMBUAN', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'PINGARAN ULU & ILIR', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'TELOK SELONG', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'DALAM PAGAR', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'TAMBANGAN ASTAMBUL', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'TAMBAK ANYAR', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'CINDAI ALUS', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'TANGKAS', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'TAMBAK SIRANG LAUT GAMBUT', city: 'Kab. Banjar I (Gambut & Sekitarnya)', status: 'SPECIAL' },
-      { name: 'OPEN AREA JL. DAHLIA TELAWANG BANJARMASIN BARAT', city: 'Banjarmasin', status: 'SPECIAL' },
-      { name: 'TELAWANG RW 01 BANJARMASIN', city: 'Banjarmasin', status: 'SPECIAL' },
-      { name: 'GRAHA CITRA MEGAH BANJARBARU', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PERUMAHAN ANGGUN LESTARI', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'ROLANDA 12', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PALAM RW 04 BANJARBARU', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PERUMAHAN WIRA YUDHA BANJARBARU UTARA', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PERUMAHAN GRIYA TAMARA ASRI', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'BANGKAL RW 02, 03, 05 CEMPAKA', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'BUKIT PERMATA ASRI', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'BUKIT PERMATA INDAH', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'KOMPLEK CAHAYA PELANGI 1 LIANG ANGGANG', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PERUMAHAN FADILLAH PERDANA IV', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'PERUMAHAN GRAHA PELANGI LIANG ANGGANG', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'JL MURAI BANJARBARU UTARA', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'LOKTABAT UTARA', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'MENTAOS', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'JL SELEDRI SUNGAI ULIN', city: 'Banjarbaru', status: 'REGULER' },
-      { name: 'ALALAK TENGAH RW 01', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'ALALAK UTARA', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'ANTASAN BESAR RW 01 & 02', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'BELITUNG SELATAN', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'BELITUNG UTARA', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'BANUA ANYAR RT 05', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'BASIRIH', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'TELAGA BIRU RW 02', city: 'Banjarmasin', status: 'REGULER' },
-      { name: 'TAMBAK BARU ILIR', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'REGULER' },
-      { name: 'SUNGAI BAKUNG RT 06', city: 'Kab. Banjar I (Gambut & Sekitarnya)', status: 'REGULER' },
-      { name: 'SUNGAI PARING MARTAPURA', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'REGULER' },
-      { name: 'KERATON RW 13, 14, 15', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'REGULER' },
-      { name: 'ANTASAN SENOR ILIR', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'REGULER' },
-      { name: 'ASTAMBUL SEBERANG', city: 'Kab. Banjar II (Martapura & Sekitarnya)', status: 'REGULER' }
-    ];
-
-    let ACTIVE_CLUSTERS = [...FALLBACK_CLUSTERS];
-
-    function normalizeCityName(rawCity, clusterName) {
-      const c = String(rawCity || '').toLowerCase().trim();
-      const n = String(clusterName || '').toLowerCase();
-
-      if (c.includes('banjarmasin') || c === 'bjm') return 'Banjarmasin';
-      if (c.includes('banjarbaru') || c === 'bjb') return 'Banjarbaru';
-      if (c.includes('barito') || c.includes('batola') || c.includes('handil')) {
-        return 'Kab. Barito Kuala (Handil Bakti & Sekitarnya)';
-      }
-
-      if (c.includes('banjar i') && !c.includes('banjar ii')) {
-        return 'Kab. Banjar I (Gambut & Sekitarnya)';
-      }
-      if (c.includes('banjar ii') || c.includes('martapura') || c === 'mtp' || c.includes('astambul')) {
-        return 'Kab. Banjar II (Martapura & Sekitarnya)';
-      }
-      if (c.includes('gambut') || c.includes('kertak') || c.includes('tatah') || c.includes('sungai tabuk')) {
-        return 'Kab. Banjar I (Gambut & Sekitarnya)';
-      }
-
-      if (c.includes('banjar')) {
-        if (n.includes('gambut') || n.includes('kertak') || n.includes('tatah') || n.includes('tambak sirang') || n.includes('sungai tabuk')) {
-          return 'Kab. Banjar I (Gambut & Sekitarnya)';
-        }
-        return 'Kab. Banjar II (Martapura & Sekitarnya)';
-      }
-
-      if (n.includes('banjarmasin')) return 'Banjarmasin';
-      if (n.includes('banjarbaru')) return 'Banjarbaru';
-      if (n.includes('handil') || n.includes('batola')) return 'Kab. Barito Kuala (Handil Bakti & Sekitarnya)';
-      if (n.includes('gambut') || n.includes('kertak') || n.includes('tambak sirang')) return 'Kab. Banjar I (Gambut & Sekitarnya)';
-      return 'Kab. Banjar II (Martapura & Sekitarnya)';
-    }
-
-    function parseCSVLine(line, delimiter) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === delimiter && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
-    }
-
-    async function loadClustersFromGoogleSheet() {
-      const dot = document.getElementById('sheetStatusDot');
-      const txt = document.getElementById('sheetStatusText');
-      if (!GOOGLE_SHEET_CSV_URL) return;
-
-      try {
-        const cacheBuster = (GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?') + '_t=' + Math.floor(Date.now() / 60000);
-        const response = await fetch(GOOGLE_SHEET_CSV_URL + cacheBuster, { cache: 'no-store' });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const csvText = await response.text();
-        const lines = csvText.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
-        if (lines.length < 2) return;
-
-        const firstLine = lines[0].replace(/^\uFEFF/, '');
-        const delimiter = (firstLine.split(';').length > firstLine.split(',').length) ? ';' : ',';
-        const headers = parseCSVLine(firstLine, delimiter).map(function (h) {
-          return h.toLowerCase().replace(/[^a-z0-9_]/g, '');
-        });
-
-        let nameIdx = headers.findIndex(function (h) {
-          return ['name', 'nama', 'cluster', 'namacluster', 'area', 'perumahan', 'lokasi'].includes(h);
-        });
-        let cityIdx = headers.findIndex(function (h) {
-          return ['city', 'kota', 'kabupaten', 'wilayah', 'daerah'].includes(h);
-        });
-        let statusIdx = headers.findIndex(function (h) {
-          return ['status', 'kategori', 'paket', 'tipe', 'keterangan'].includes(h);
-        });
-
-        if (nameIdx === -1) nameIdx = 0;
-        if (cityIdx === -1 && headers.length >= 2) cityIdx = 1;
-        if (statusIdx === -1 && headers.length >= 3) statusIdx = 2;
-
-        const parsed = [];
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCSVLine(lines[i], delimiter);
-          const rawName = sanitizeText(cols[nameIdx], 150);
-          if (!rawName || rawName.toLowerCase() === 'name' || rawName.toLowerCase() === 'nama cluster') continue;
-
-          const rawCity = cityIdx >= 0 ? sanitizeText(cols[cityIdx], 100) : '';
-          const rawStatus = statusIdx >= 0 ? sanitizeText(cols[statusIdx], 60).toUpperCase() : 'REGULER';
-          const normalizedStatus = (rawStatus.includes('SPEC') || rawStatus.includes('HEMAT')) ? 'SPECIAL' : 'REGULER';
-
-          parsed.push({
-            name: rawName,
-            city: normalizeCityName(rawCity, rawName),
-            status: normalizedStatus
-          });
-        }
-
-        if (parsed.length > 0) {
-          ACTIVE_CLUSTERS = parsed;
-          if (dot) {
-            dot.classList.remove('bg-lime-400');
-            dot.classList.add('bg-emerald-500');
-          }
-          if (txt) {
-            txt.textContent = 'Database area terhubung (' + parsed.length + ' titik area Kalsel)';
-          }
-          renderClusterDirectory(true);
-        }
-      } catch (err) {
-        if (dot) {
-          dot.classList.remove('bg-lime-400');
-          dot.classList.add('bg-purple-500');
-        }
-        if (txt) {
-          txt.textContent = 'Database area aktif (' + ACTIVE_CLUSTERS.length + ' area Kalsel)';
-        }
-        renderClusterDirectory(true);
-      }
-    }
-
-    loadClustersFromGoogleSheet();
-
-    // =========================================================================
-    // 3B. BROWSEABLE CLUSTER DIRECTORY RENDERER
-    // =========================================================================
-    const clusterDirectoryGrid = document.getElementById('clusterDirectoryGrid');
-    const directoryCountBadge = document.getElementById('directoryCountBadge');
-    const loadMoreClustersBtn = document.getElementById('loadMoreClustersBtn');
-    const dirTabs = document.querySelectorAll('.dir-tab');
-
-    let currentDirCity = 'ALL';
-    let dirVisibleLimit = 12;
-
-    function renderClusterDirectory(resetLimit) {
-      if (!clusterDirectoryGrid) return;
-      if (resetLimit) dirVisibleLimit = 12;
-
-      const filtered = ACTIVE_CLUSTERS.filter(function (item) {
-        return currentDirCity === 'ALL' || item.city === currentDirCity;
-      });
-
-      if (directoryCountBadge) {
-        directoryCountBadge.textContent = 'Ditemukan ' + filtered.length + ' titik area dalam database';
-      }
-
-      const slice = filtered.slice(0, dirVisibleLimit);
-      const fragment = document.createDocumentFragment();
-
-      slice.forEach(function (item) {
-        const isSpecial = item.status === 'SPECIAL';
-        const cardBtn = document.createElement('button');
-        cardBtn.type = 'button';
-        cardBtn.className = 'text-left p-3 rounded-xl border border-purple-100 bg-lavender/60 hover:bg-purple-50 hover:border-purple-300 flex items-center justify-between gap-2.5 transition cursor-pointer';
-
-        const textWrap = document.createElement('div');
-        textWrap.className = 'min-w-0';
-
-        const titleEl = document.createElement('p');
-        titleEl.className = 'text-xs font-bold text-midnight truncate';
-        titleEl.textContent = item.name;
-
-        const subEl = document.createElement('p');
-        subEl.className = 'text-[11px] text-slate-500 truncate mt-0.5';
-        subEl.textContent = item.city;
-
-        textWrap.appendChild(titleEl);
-        textWrap.appendChild(subEl);
-
-        const tagEl = document.createElement('span');
-        tagEl.className = 'shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold ' +
-          (isSpecial ? 'bg-lime-100 text-lime-800' : 'bg-purple-100 text-purple-800');
-        tagEl.textContent = isSpecial ? 'CLUSTER SPESIAL' : 'TERCOVER';
-
-        cardBtn.appendChild(textWrap);
-        cardBtn.appendChild(tagEl);
-
-        cardBtn.addEventListener('click', function () {
-          citySelect.value = item.city;
-          clusterInput.value = item.name;
-          selectedClusterObj = item;
-          evaluateCoverage(true);
-        });
-
-        fragment.appendChild(cardBtn);
-      });
-
-      clusterDirectoryGrid.replaceChildren(fragment);
-
-      if (loadMoreClustersBtn) {
-        if (filtered.length > dirVisibleLimit) {
-          loadMoreClustersBtn.classList.remove('hidden');
-        } else {
-          loadMoreClustersBtn.classList.add('hidden');
-        }
-      }
-    }
-
-    function loadMoreDirectoryClusters() {
-      dirVisibleLimit += 18;
-      renderClusterDirectory(false);
-    }
-
-    dirTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        dirTabs.forEach(function (t) {
-          t.classList.remove('bg-midnight', 'text-white');
-          t.classList.add('bg-lavender', 'text-slate-700');
-        });
-        tab.classList.add('bg-midnight', 'text-white');
-        tab.classList.remove('bg-lavender', 'text-slate-700');
-        currentDirCity = tab.getAttribute('data-dir-city') || 'ALL';
-        renderClusterDirectory(true);
-      });
-    });
-
-    renderClusterDirectory(true);
-
-    // =========================================================================
-    // 4. INTERACTIVE CLUSTER SEARCH & EVALUATION
-    // =========================================================================
-    const citySelect = document.getElementById('citySelect');
-    const clusterInput = document.getElementById('clusterInput');
-    const autocompleteList = document.getElementById('autocompleteList');
-    const resultBadge = document.getElementById('resultBadge');
-    const resultTitle = document.getElementById('resultTitle');
-    const resultDesc = document.getElementById('resultDesc');
-    const summaryCity = document.getElementById('summaryCity');
-    const summaryArea = document.getElementById('summaryArea');
-    const coverageResultCard = document.getElementById('coverageResultCard');
-
-    let selectedClusterObj = null;
-    let currentDetectionStatus = 'Belum dicek';
-
-    function renderAutocomplete() {
-      const selectedCity = citySelect.value;
-      const query = clusterInput.value.trim().toLowerCase();
-
-      let matches = ACTIVE_CLUSTERS.filter(function (item) {
-        const cityMatch = (selectedCity === 'ALL') || (item.city === selectedCity);
-        const textMatch = !query || item.name.toLowerCase().includes(query) || item.city.toLowerCase().includes(query);
-        return cityMatch && textMatch;
-      });
-
-      if (matches.length === 0 && query.length >= 2 && selectedCity !== 'ALL') {
-        matches = ACTIVE_CLUSTERS.filter(function (item) {
-          return item.name.toLowerCase().includes(query);
-        });
-      }
-
-      if (matches.length === 0) {
-        autocompleteList.classList.add('hidden');
-        autocompleteList.replaceChildren();
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      matches.slice(0, 14).forEach(function (item) {
-        const isSpecial = item.status === 'SPECIAL';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-3 hover:bg-purple-50 flex items-center justify-between gap-3 transition cursor-pointer';
-
-        const leftWrap = document.createElement('div');
-        leftWrap.className = 'min-w-0';
-
-        const nameEl = document.createElement('p');
-        nameEl.className = 'text-xs sm:text-sm font-bold text-slate-800 truncate';
-        nameEl.textContent = item.name;
-
-        const cityEl = document.createElement('p');
-        cityEl.className = 'text-[11px] text-slate-500';
-        cityEl.textContent = item.city;
-
-        leftWrap.appendChild(nameEl);
-        leftWrap.appendChild(cityEl);
-
-        const badgeEl = document.createElement('span');
-        badgeEl.className = 'shrink-0 px-2.5 py-1 rounded-full text-[10px] font-extrabold ' +
-          (isSpecial ? 'bg-lime-100 text-lime-800' : 'bg-purple-100 text-purple-800');
-        badgeEl.textContent = isSpecial ? 'CLUSTER SPESIAL' : 'TERCOVER';
-
-        btn.appendChild(leftWrap);
-        btn.appendChild(badgeEl);
-
-        btn.addEventListener('click', function () {
-          clusterInput.value = item.name;
-          citySelect.value = item.city;
-          selectedClusterObj = item;
-          autocompleteList.classList.add('hidden');
-          evaluateCoverage(false);
-        });
-
-        fragment.appendChild(btn);
-      });
-
-      autocompleteList.replaceChildren(fragment);
-      autocompleteList.classList.remove('hidden');
-    }
-
-    function evaluateCoverage(shouldScroll) {
-      const selectedCity = citySelect.value;
-      const typedArea = clusterInput.value.trim();
-      const cityDisplay = selectedCity === 'ALL' ? 'Semua Lokasi (Kalsel)' : selectedCity;
-
-      autocompleteList.classList.add('hidden');
-      summaryCity.textContent = cityDisplay;
-      summaryArea.textContent = typedArea || 'Belum diisi';
-
-      if (!typedArea && selectedCity === 'ALL') {
-        currentDetectionStatus = 'Menunggu input lokasi';
-        resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
-        resultBadge.textContent = '⚠️ Isi Nama Area / Kota';
-        resultTitle.textContent = 'Silakan Pilih Kota atau Ketik Nama Perumahan Kamu';
-        resultDesc.textContent = 'Ketik nama perumahan/jalan di kolom di atas, atau langsung isi Form Cek Area untuk dibantu admin via WhatsApp.';
-        coverageResultCard.className = 'rounded-2xl border-2 border-amber-300 bg-amber-50/40 p-5 sm:p-6 flex flex-col justify-between shadow-sm';
-        if (shouldScroll) {
-          clusterInput.focus();
-          coverageResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        return;
-      }
-
-      if (!typedArea && selectedCity !== 'ALL') {
-        const countCity = ACTIVE_CLUSTERS.filter(function (c) { return c.city === selectedCity; }).length;
-        currentDetectionStatus = 'Wilayah dipilih (' + countCity + ' area terdaftar)';
-        resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800';
-        resultBadge.textContent = '📍 Wilayah ' + selectedCity;
-        resultTitle.textContent = countCity + ' Titik Area Terdaftar di ' + selectedCity;
-        resultDesc.textContent = 'Ketik nama perumahan/jalan spesifik pada kolom pencarian atau kirim langsung nama perumahan Kamu ke WhatsApp admin untuk pengecekan titik ODP.';
-        coverageResultCard.className = 'rounded-2xl border-2 border-purple-300 bg-gradient-to-br from-white to-purple-50/60 p-5 sm:p-6 flex flex-col justify-between shadow-sm';
-        if (shouldScroll) {
-          coverageResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        return;
-      }
-
-      const lowerQuery = typedArea.toLowerCase();
-      let exactMatch = selectedClusterObj && selectedClusterObj.name.toLowerCase() === lowerQuery
-        ? selectedClusterObj
-        : ACTIVE_CLUSTERS.find(function (c) {
-            return c.name.toLowerCase() === lowerQuery && (selectedCity === 'ALL' || c.city === selectedCity);
-          });
-
-      if (!exactMatch) {
-        exactMatch = ACTIVE_CLUSTERS.find(function (c) {
-          return c.name.toLowerCase().includes(lowerQuery) && (selectedCity === 'ALL' || c.city === selectedCity);
-        });
-      }
-
-      if (!exactMatch) {
-        exactMatch = ACTIVE_CLUSTERS.find(function (c) {
-          return c.name.toLowerCase().includes(lowerQuery);
-        });
-      }
-
-      if (exactMatch) {
-        summaryCity.textContent = exactMatch.city;
-        if (exactMatch.status === 'SPECIAL') {
-          currentDetectionStatus = 'CLUSTER SPESIAL (Opsi Paket Hemat & Reguler Tersedia)';
-          resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-lime-100 text-lime-800';
-          resultBadge.textContent = '✅ CLUSTER SPESIAL TERCOVER';
-          resultTitle.textContent = 'Masuk Area Cluster Spesial — Paket Hemat & Reguler Tersedia';
-          resultDesc.textContent = 'Lokasi "' + exactMatch.name + '" (' + exactMatch.city + ') masuk kategori Cluster Spesial (bisa pilih Paket Hemat mulai Rp 127.650/bln maupun Paket Reguler NEO–ULTRA). Konfirmasi titik ODP bersama admin via WhatsApp.';
-          coverageResultCard.className = 'rounded-2xl border-2 border-lime-400 bg-gradient-to-br from-lime-50/70 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
-        } else {
-          currentDetectionStatus = 'TERCOVER FIBER (Promo Desember Ceria Tersedia)';
-          resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800';
-          resultBadge.textContent = '✅ JARINGAN FIBER TERSEDIA';
-          resultTitle.textContent = 'Area Tercover Fiber Optic — Paket Desember Ceria Tersedia';
-          resultDesc.textContent = 'Lokasi "' + exactMatch.name + '" (' + exactMatch.city + ') sudah dalam jangkauan jaringan MyRepublic. Admin siap bantu cek titik tiang ODP terdekat.';
-          coverageResultCard.className = 'rounded-2xl border-2 border-purple-400 bg-gradient-to-br from-purple-50/70 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
-        }
-      } else {
-        currentDetectionStatus = 'CEK MANUAL ODP (Input Alamat Pengguna)';
-        resultBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800';
-        resultBadge.textContent = '🔍 PERLU CEK TITIK ODP';
-        resultTitle.textContent = 'Siap Dibantu Cek Titik Tiang ODP di Alamat Kamu';
-        resultDesc.textContent = 'Nama lokasi "' + typedArea + '" belum ada di daftar ringkas ini. Silakan kirim ke WhatsApp agar admin cek langsung di peta jaringan resmi MyRepublic.';
-        coverageResultCard.className = 'rounded-2xl border-2 border-purple-300 bg-gradient-to-br from-purple-50/60 to-white p-5 sm:p-6 flex flex-col justify-between shadow-md';
-      }
-
-      if (shouldScroll) {
-        coverageResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    if (clusterInput) {
-      clusterInput.addEventListener('input', function () {
-        selectedClusterObj = null;
-        renderAutocomplete();
-        evaluateCoverage(false);
-      });
-
-      clusterInput.addEventListener('focus', function () {
-        renderAutocomplete();
-      });
-
-      clusterInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          evaluateCoverage(true);
-        }
-      });
-    }
-
-    if (citySelect) {
-      citySelect.addEventListener('change', function () {
-        selectedClusterObj = null;
-        renderAutocomplete();
-        evaluateCoverage(false);
-      });
-    }
-
-    document.addEventListener('click', function (e) {
-      if (clusterInput && autocompleteList && !clusterInput.contains(e.target) && !autocompleteList.contains(e.target)) {
-        autocompleteList.classList.add('hidden');
-      }
-    });
-
-    function sendCoverageToWhatsApp() {
-      const city = citySelect.value === 'ALL' ? summaryCity.textContent : citySelect.value;
-      const area = clusterInput.value.trim() || '(Belum diisi - mohon bantu cek lokasi saya)';
-      const msg = [
-        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
-        'saya ingin cek ketersediaan jaringan WiFi MyRepublic:',
-        '• Wilayah: *' + city + '*',
-        '• Nama Cluster / Alamat: *' + area + '*',
-        '• Status Pencarian: *' + currentDetectionStatus + '*',
-        '',
-        'Mohon bantu cek titik ODP dan info paket yang tersedia di lokasi saya.'
-      ].join('\n');
-      openWhatsAppGeneral(msg);
-    }
-
-    // =========================================================================
-    // 5. DIRECT LEAD FORM SUBMISSION (COMPLIANT)
-    // =========================================================================
-    const cekAreaForm = document.getElementById('cekAreaForm');
-    if (cekAreaForm) {
-      cekAreaForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const nama = sanitizeText(document.getElementById('nama').value, 80);
-        const wa = sanitizeText(document.getElementById('wa').value, 30);
-        const alamat = sanitizeText(document.getElementById('alamat').value, 160);
-        const paket = sanitizeText(document.getElementById('paketMinat').value, 100);
-
-        const msg = [
-          'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
-          'saya mau cek area pemasangan WiFi MyRepublic:',
-          '• Nama: *' + nama + '*',
-          '• No WhatsApp: *' + wa + '*',
-          '• Alamat / Perumahan: *' + alamat + '*',
-          '• Paket Diminati: *' + paket + '*',
-          '',
-          'Mohon bantu cek jangkauan di alamat saya.'
-        ].join('\n');
-
-        openWhatsAppGeneral(msg);
-      });
-    }
-  </script>
-</body>
-</html>
+// ... existing code ... -->
