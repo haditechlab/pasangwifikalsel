@@ -137,8 +137,28 @@
     .carousel-3d-stage {
       perspective: 1200px;
       transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .carousel-3d-track {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+    @media (min-width: 640px) {
+      .carousel-3d-track {
+        height: 380px;
+      }
     }
     .card-3d-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
       transform-style: preserve-3d;
       will-change: transform, opacity;
@@ -282,7 +302,7 @@
   <!-- TOP PROMO BAR -->
   <div class="bg-gradient-to-r from-purple-600 via-purple-700 to-purple-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 text-limebtn">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/20 text-limebtn whitespace-nowrap">
         PROMO DESEMBER CERIA
       </span>
       <span>Promo Desember Ceria MyRepublic Kalsel — Free Upgrade Kecepatan 6 Bulan &amp; Gratis Instalasi Standar (Periode Desember 2026).</span>
@@ -291,34 +311,34 @@
 
   <!-- STICKY GLASS HEADER -->
   <header class="sticky top-0 z-40 glass-header border-b border-purple-100/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[68px] sm:min-h-[80px] py-2 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 max-w-[68%] sm:max-w-none">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-midnight via-royal to-purple-600 flex items-center justify-center text-white shadow-md shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
           </svg>
         </div>
-        <div class="min-w-0">
-          <div class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-midnight leading-none truncate">
+        <div>
+          <div class="font-display font-extrabold text-sm sm:text-lg tracking-tight text-midnight leading-none">
             PASANG<span class="bg-gradient-to-r from-purple-700 to-purple-600 bg-clip-text text-transparent">WIFI</span>KALSEL
           </div>
-          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-700 mt-0.5 truncate">
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-700 mt-1 leading-snug">
             Tim Penjualan Resmi MyRepublic • Banjarmasin - Banjarbaru - Martapura
           </p>
-          <p class="hidden sm:block text-[10px] font-medium text-slate-500 truncate">
+          <p class="hidden sm:block text-[10px] font-medium text-slate-500 mt-0.5 leading-snug">
             Pendaftaran Resmi • Dibantu Sampai Aktif • <span class="text-purple-700 font-semibold">0813-4753-6097</span>
           </p>
         </div>
       </a>
 
       <!-- Desktop Navigation (Optimized Anchor Labels for Google Sitelinks) -->
-      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-700">
-        <a href="#cek-area" class="hover:text-purple-600 transition-colors">Cek Area Kalsel</a>
-        <a href="#paket" class="hover:text-purple-600 transition-colors">Paket &amp; Harga WiFi</a>
+      <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-4 text-[13px] font-semibold text-slate-700 whitespace-nowrap">
+        <a href="#cek-area" class="hover:text-purple-600 transition-colors">Cek Area</a>
+        <a href="#paket" class="hover:text-purple-600 transition-colors">Paket &amp; Harga</a>
         <a href="#paket-hemat" class="hover:text-purple-600 transition-colors">Paket Hemat</a>
         <a href="#wilayah-layanan" class="hover:text-purple-600 transition-colors">Wilayah Layanan</a>
-        <a href="#cara-pasang" class="hover:text-purple-600 transition-colors">Cara Pendaftaran</a>
+        <a href="#cara-pasang" class="hover:text-purple-600 transition-colors">Cara Daftar</a>
         <a href="#faq" class="hover:text-purple-600 transition-colors">FAQ</a>
       </nav>
 
@@ -342,7 +362,7 @@
           aria-label="Buka Menu Navigasi"
           aria-expanded="false"
           aria-controls="mobileMenu"
-          class="lg:hidden p-2.5 min-w-[40px] min-h-[40px] rounded-xl border border-purple-200 text-midnight hover:bg-purple-50 transition"
+          class="xl:hidden p-2.5 min-w-[40px] min-h-[40px] rounded-xl border border-purple-200 text-midnight hover:bg-purple-50 transition"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -352,7 +372,7 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-purple-100 px-4 py-4 space-y-2 shadow-lg">
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-purple-100 px-4 py-4 space-y-2 shadow-lg">
       <a href="#cek-area" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Cek Area &amp; Cluster Kalsel</a>
       <a href="#paket" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Paket &amp; Harga WiFi MyRepublic</a>
       <a href="#paket-hemat" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Paket Hemat</a>
@@ -514,108 +534,114 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- Left Column: Direct Lead Form -->
-        <div class="lg:col-span-6 bg-lavender/80 rounded-2xl p-5 sm:p-7 border border-purple-200/70">
-          <h3 class="font-display font-extrabold text-lg sm:text-xl text-midnight mb-1">
-            Form Cek Area via WhatsApp
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600 mb-5">
-            Isi form ini untuk cek area. Kalau areamu tercover, saya hubungi untuk proses pendaftaran resmi.
-          </p>
-
-          <form id="cekAreaForm" class="space-y-4">
-            <div>
-              <label for="nama" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                Nama Kamu *
-              </label>
-              <input
-                type="text"
-                id="nama"
-                required
-                placeholder="Contoh: Budi"
-                class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-
-            <div>
-              <label for="wa" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                Nomor WhatsApp *
-              </label>
-              <input
-                type="tel"
-                id="wa"
-                required
-                placeholder="08xx-xxxx-xxxx"
-                class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-
-            <div>
-              <label for="alamat" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                Nama Perumahan / Alamat *
-              </label>
-              <input
-                type="text"
-                id="alamat"
-                required
-                placeholder="Contoh: Perumahan Griya Permata, Banjarbaru"
-                class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-
-            <div>
-              <label for="paketMinat" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                Paket yang Diminati
-              </label>
-              <select
-                id="paketMinat"
-                class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
-              >
-                <option value="Belum tahu, bantu pilihkan">Belum tahu, bantu pilihkan</option>
-                <optgroup label="Paket Internet Only Reguler (Desember Ceria)">
-                  <option value="NEO (100 Mbps → 200 Mbps Free Upgrade 6 Bln — Rp 233.100/bln)">NEO — 200 Mbps* (Rp 233.100/bln)</option>
-                  <option value="VELO (150 Mbps → 300 Mbps Free Upgrade 6 Bln — Rp 277.500/bln)">VELO — 300 Mbps* (Rp 277.500/bln)</option>
-                  <option value="NEXUS (300 Mbps → 400 Mbps Free Upgrade 6 Bln — Rp 333.000/bln)">NEXUS — 400 Mbps* (Rp 333.000/bln)</option>
-                  <option value="PRIME (500 Mbps + Free Vidio Lite — Rp 555.000/bln)">PRIME — 500 Mbps (Rp 555.000/bln)</option>
-                  <option value="WONDER (750 Mbps + Free Vidio Lite — Rp 721.500/bln)">WONDER — 750 Mbps (Rp 721.500/bln)</option>
-                  <option value="ULTRA (1 Gbps + Free Vidio Lite — Rp 943.500/bln)">ULTRA — 1 Gbps (Rp 943.500/bln)</option>
-                </optgroup>
-                <optgroup label="Paket My Gamers Series (Include IP Public Static &amp; Free Vidio)">
-                  <option value="My Gamers Up To 350 Mbps (Rp 444.000/bln)">My Gamers — Up to 350 Mbps (Rp 444.000/bln)</option>
-                  <option value="My Gamers GOLD 500 Mbps (Rp 610.500/bln)">My Gamers GOLD — 500 Mbps (Rp 610.500/bln)</option>
-                  <option value="My DIAMOND Gamers 750 Mbps (Rp 777.000/bln)">My DIAMOND Gamers — 750 Mbps (Rp 777.000/bln)</option>
-                  <option value="My PLATINUM Gamers 1 Gbps (Rp 999.000/bln)">My PLATINUM Gamers — 1 Gbps (Rp 999.000/bln)</option>
-                </optgroup>
-                <optgroup label="Paket Hemat (Khusus Cluster Spesial)">
-                  <option value="Paket Hemat Ringan 10 Mbps (Rp 127.650/bln)">Paket Hemat Ringan — 10 Mbps (Rp 127.650/bln)</option>
-                  <option value="Paket Hemat Pas 20 Mbps (Rp 138.750/bln)">Paket Hemat Pas — 20 Mbps (Rp 138.750/bln)</option>
-                  <option value="Paket Hemat Favor 30 Mbps (Rp 149.850/bln)">Paket Hemat Favor — 30 Mbps (Rp 149.850/bln)</option>
-                  <option value="Paket Hemat Ekonomis 50 Mbps (Rp 166.500/bln)">Paket Hemat Ekonomis — 50 Mbps (Rp 166.500/bln)</option>
-                  <option value="Paket Sahabat 75 Mbps (Rp 205.350/bln)">Paket Sahabat — 75 Mbps (Rp 205.350/bln)</option>
-                </optgroup>
-              </select>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200/80 text-xs text-slate-600 leading-relaxed">
-              🔒 Data KTP hanya dibutuhkan saat proses pendaftaran resmi dan akan saya pandu langsung via WhatsApp. Aman, tidak perlu isi di sini.
-            </div>
-
-            <button
-              type="submit"
-              class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-green-500 text-white font-extrabold text-sm sm:text-base px-6 py-4 min-h-[52px] rounded-full shadow-lg transition-all cursor-pointer"
-            >
-              <span>Cek Area via WhatsApp →</span>
-            </button>
-
-            <p class="text-[11px] text-center text-slate-500">
-              Dengan mengisi form, kamu setuju dihubungi via WhatsApp untuk keperluan cek area.
+        <div class="lg:col-span-6 bg-lavender/80 rounded-2xl p-5 sm:p-7 border border-purple-200/70 flex flex-col justify-between h-full">
+          <div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-midnight mb-1">
+              Form Cek Area via WhatsApp
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">
+              Isi form ini untuk cek area. Kalau areamu tercover, saya hubungi untuk proses pendaftaran resmi.
             </p>
+          </div>
+
+          <form id="cekAreaForm" class="flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div>
+                <label for="nama" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                  Nama Kamu *
+                </label>
+                <input
+                  type="text"
+                  id="nama"
+                  required
+                  placeholder="Contoh: Budi"
+                  class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                />
+              </div>
+
+              <div>
+                <label for="wa" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                  Nomor WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  id="wa"
+                  required
+                  placeholder="08xx-xxxx-xxxx"
+                  class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                />
+              </div>
+
+              <div>
+                <label for="alamat" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                  Nama Perumahan / Alamat *
+                </label>
+                <input
+                  type="text"
+                  id="alamat"
+                  required
+                  placeholder="Contoh: Perumahan Griya Permata, Banjarbaru"
+                  class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                />
+              </div>
+
+              <div>
+                <label for="paketMinat" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                  Paket yang Diminati
+                </label>
+                <select
+                  id="paketMinat"
+                  class="w-full rounded-xl border border-purple-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                >
+                  <option value="Belum tahu, bantu pilihkan">Belum tahu, bantu pilihkan</option>
+                  <optgroup label="Paket Internet Only Reguler (Desember Ceria)">
+                    <option value="NEO (100 Mbps → 200 Mbps Free Upgrade 6 Bln — Rp 233.100/bln)">NEO — 200 Mbps* (Rp 233.100/bln)</option>
+                    <option value="VELO (150 Mbps → 300 Mbps Free Upgrade 6 Bln — Rp 277.500/bln)">VELO — 300 Mbps* (Rp 277.500/bln)</option>
+                    <option value="NEXUS (300 Mbps → 400 Mbps Free Upgrade 6 Bln — Rp 333.000/bln)">NEXUS — 400 Mbps* (Rp 333.000/bln)</option>
+                    <option value="PRIME (500 Mbps + Free Vidio Lite — Rp 555.000/bln)">PRIME — 500 Mbps (Rp 555.000/bln)</option>
+                    <option value="WONDER (750 Mbps + Free Vidio Lite — Rp 721.500/bln)">WONDER — 750 Mbps (Rp 721.500/bln)</option>
+                    <option value="ULTRA (1 Gbps + Free Vidio Lite — Rp 943.500/bln)">ULTRA — 1 Gbps (Rp 943.500/bln)</option>
+                  </optgroup>
+                  <optgroup label="Paket My Gamers Series (Include IP Public Static &amp; Free Vidio)">
+                    <option value="My Gamers Up To 350 Mbps (Rp 444.000/bln)">My Gamers — Up to 350 Mbps (Rp 444.000/bln)</option>
+                    <option value="My Gamers GOLD 500 Mbps (Rp 610.500/bln)">My Gamers GOLD — 500 Mbps (Rp 610.500/bln)</option>
+                    <option value="My DIAMOND Gamers 750 Mbps (Rp 777.000/bln)">My DIAMOND Gamers — 750 Mbps (Rp 777.000/bln)</option>
+                    <option value="My PLATINUM Gamers 1 Gbps (Rp 999.000/bln)">My PLATINUM Gamers — 1 Gbps (Rp 999.000/bln)</option>
+                  </optgroup>
+                  <optgroup label="Paket Hemat (Khusus Cluster Spesial)">
+                    <option value="Paket Hemat Ringan 10 Mbps (Rp 127.650/bln)">Paket Hemat Ringan — 10 Mbps (Rp 127.650/bln)</option>
+                    <option value="Paket Hemat Pas 20 Mbps (Rp 138.750/bln)">Paket Hemat Pas — 20 Mbps (Rp 138.750/bln)</option>
+                    <option value="Paket Hemat Favor 30 Mbps (Rp 149.850/bln)">Paket Hemat Favor — 30 Mbps (Rp 149.850/bln)</option>
+                    <option value="Paket Hemat Ekonomis 50 Mbps (Rp 166.500/bln)">Paket Hemat Ekonomis — 50 Mbps (Rp 166.500/bln)</option>
+                    <option value="Paket Sahabat 75 Mbps (Rp 205.350/bln)">Paket Sahabat — 75 Mbps (Rp 205.350/bln)</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 pt-2">
+              <div class="p-3.5 rounded-xl bg-white border border-purple-200/80 text-xs text-slate-600 leading-relaxed">
+                🔒 Data KTP hanya dibutuhkan saat proses pendaftaran resmi dan akan saya pandu langsung via WhatsApp. Aman, tidak perlu isi di sini.
+              </div>
+
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-green-500 text-white font-extrabold text-sm sm:text-base px-6 py-4 min-h-[52px] rounded-full shadow-lg transition-all cursor-pointer whitespace-nowrap"
+              >
+                <span>Cek Area via WhatsApp →</span>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-500">
+                Dengan mengisi form, kamu setuju dihubungi via WhatsApp untuk keperluan cek area.
+              </p>
+            </div>
           </form>
         </div>
 
         <!-- Right Column: Quick Database Lookup -->
-        <div class="lg:col-span-6 space-y-5">
+        <div class="lg:col-span-6 flex flex-col justify-between gap-5 h-full">
           <div class="bg-lavender rounded-2xl p-5 sm:p-7 border border-purple-200/70 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-display font-extrabold text-lg text-midnight">
@@ -832,7 +858,7 @@
           <div class="pt-2 tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-lime-800 bg-lime-100 px-2.5 py-1 rounded-full">Internet Reguler</span>
-              <span class="text-xs font-semibold text-slate-500">1 – 6 / 8 Device</span>
+              <span class="text-xs font-semibold text-slate-500">1 – 8 Device</span>
             </div>
             <h4 class="font-display font-extrabold text-2xl text-midnight">NEO</h4>
             <div class="mt-2">
@@ -845,7 +871,7 @@
               <p class="text-xs text-gray-500 mt-1">Free upgrade kecepatan selama 6 bulan pertama.</p>
             </div>
             <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
-              <li class="flex items-center gap-2"><span class="text-lime-600 font-bold">✓</span> Ideal untuk <strong>1 – 6 / 8 device</strong></li>
+              <li class="flex items-center gap-2"><span class="text-lime-600 font-bold">✓</span> Ideal untuk <strong>1 – 8 device</strong></li>
               <li class="flex items-center gap-2"><span class="text-lime-600 font-bold">✓</span> Bonus <strong>Free Upgrade 6 Bulan</strong> ke 200 Mbps</li>
               <li class="flex items-center gap-2"><span class="text-lime-600 font-bold">✓</span> Include ONT/Modem WiFi &amp; Gratis Instalasi</li>
               <li class="flex items-center gap-2"><span class="text-slate-400 font-bold">•</span> IP Public Static: Tidak (bisa add-on berbayar)</li>
@@ -871,7 +897,7 @@
           <div class="pt-2 tilt-3d-inner">
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2.5 py-1 rounded-full">Internet Reguler</span>
-              <span class="text-xs font-semibold text-slate-500">5 – 10 / 12 Device</span>
+              <span class="text-xs font-semibold text-slate-500">5 – 12 Device</span>
             </div>
             <h4 class="font-display font-extrabold text-2xl text-midnight">VELO</h4>
             <div class="mt-2">
@@ -884,7 +910,7 @@
               <p class="text-xs text-gray-500 mt-1">Free upgrade kecepatan selama 6 bulan pertama.</p>
             </div>
             <ul class="mt-4 space-y-2 text-xs text-slate-700 font-medium">
-              <li class="flex items-center gap-2"><span class="text-purple-600 font-bold">✓</span> Ideal untuk <strong>5 – 10 / 12 device</strong></li>
+              <li class="flex items-center gap-2"><span class="text-purple-600 font-bold">✓</span> Ideal untuk <strong>5 – 12 device</strong></li>
               <li class="flex items-center gap-2"><span class="text-purple-600 font-bold">✓</span> Bonus <strong>Free Upgrade 6 Bulan</strong> ke 300 Mbps</li>
               <li class="flex items-center gap-2"><span class="text-purple-600 font-bold">✓</span> Include ONT/Modem WiFi &amp; Gratis Instalasi</li>
               <li class="flex items-center gap-2"><span class="text-slate-400 font-bold">•</span> IP Public Static: Tidak (bisa add-on berbayar)</li>
@@ -1206,22 +1232,22 @@
       <div class="lg:col-span-5 bg-white rounded-3xl border border-purple-100 p-6 sm:p-7 shadow-card-soft flex flex-col justify-between">
         <div>
           <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 mb-3">
-            Info Add-On IP Public Static
+            Keunggulan IP Public Static
           </span>
           <h3 class="font-display font-extrabold text-xl text-midnight">
-            Informasi IP Public Static
+            Koneksi Lebih Stabil &amp; Bebas Hambatan NAT untuk Gamer
           </h3>
           <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-            <strong>IP Public Static</strong> dapat digunakan untuk kebutuhan seperti akses CCTV dari luar jaringan, port forwarding, dan remote access. Seluruh paket <strong>My Gamers Series sudah termasuk IP Public Static (Gratis)</strong>. Untuk paket reguler (NEO–ULTRA), layanan ini tersedia sebagai add-on Rp 50.000/bulan.
+            <strong>IP Public Static</strong> menjaga koneksi tetap konsisten tanpa berbagi IP dengan pengguna lain—membantu <strong>NAT Type terbuka (Open NAT)</strong> agar mabar, matchmaking, dan host room game online berjalan lancar dengan ping stabil. Juga optimal untuk live streaming, akses CCTV, dan remote server. Seluruh paket <strong>My Gamers Series sudah termasuk IP Public Static (Gratis)</strong>, sementara paket reguler (NEO–ULTRA) dapat menambahkannya sebagai add-on Rp 50.000/bulan.
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-100">
           <button
             type="button"
-            onclick="openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: D6305858), saya ingin tanya info Add-On IP Public Static MyRepublic.')"
+            onclick="openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: D6305858), saya ingin konsultasi soal kestabilan jaringan dan fitur IP Public Static MyRepublic untuk gaming.')"
             class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-lavender hover:bg-purple-100 text-purple-800 font-bold text-xs sm:text-sm border border-purple-200 transition cursor-pointer"
           >
-            <span>Tanya Info IP Public Static</span>
+            <span>Konsultasi Koneksi &amp; IP Public Static</span>
           </button>
         </div>
       </div>
@@ -1274,7 +1300,14 @@
           <thead>
             <tr class="border-b-2 border-purple-100 text-midnight font-display">
               <th class="py-3 px-3">Nama Paket</th>
-              <th class="py-3 px-3">Kecepatan Promo</th>
+              <th class="py-3 px-3 min-w-[180px] sm:min-w-[220px]">
+                <span>Kecepatan Promo</span>
+                <div class="flex items-center justify-between text-[10px] font-sans font-semibold text-slate-400 mt-1">
+                  <span>0 Mbps</span>
+                  <span>500 Mbps</span>
+                  <span>1 Gbps</span>
+                </div>
+              </th>
               <th class="py-3 px-3">Harga / bulan</th>
               <th class="py-3 px-3">Ideal Device</th>
               <th class="py-3 px-3">IP Public Static</th>
@@ -1282,77 +1315,165 @@
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-700">
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">NEO</td>
-              <td class="py-2.5 px-3">200 Mbps* <span class="text-[11px] text-slate-400">(dari 100 Mbps)</span></td>
-              <td class="py-2.5 px-3 font-bold">Rp 233.100/bln</td>
-              <td class="py-2.5 px-3">1 – 8 device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">NEO</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">200 Mbps*</span>
+                  <span class="text-[11px] text-slate-400">(dari 100 Mbps)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5 flex" title="100 Mbps dasar + 100 Mbps Free Upgrade (Skala 0 - 1000 Mbps)">
+                  <div class="h-full bg-purple-600" style="width: 10%"></div>
+                  <div class="h-full bg-lime-400" style="width: 10%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 233.100/bln</td>
+              <td class="py-3 px-3">1 – 8 device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">VELO</td>
-              <td class="py-2.5 px-3">300 Mbps* <span class="text-[11px] text-slate-400">(dari 150 Mbps)</span></td>
-              <td class="py-2.5 px-3 font-bold">Rp 277.500/bln</td>
-              <td class="py-2.5 px-3">5 – 12 device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">VELO</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">300 Mbps*</span>
+                  <span class="text-[11px] text-slate-400">(dari 150 Mbps)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5 flex" title="150 Mbps dasar + 150 Mbps Free Upgrade (Skala 0 - 1000 Mbps)">
+                  <div class="h-full bg-purple-600" style="width: 15%"></div>
+                  <div class="h-full bg-lime-400" style="width: 15%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 277.500/bln</td>
+              <td class="py-3 px-3">5 – 12 device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">NEXUS</td>
-              <td class="py-2.5 px-3">400 Mbps* <span class="text-[11px] text-slate-400">(dari 300 Mbps)</span></td>
-              <td class="py-2.5 px-3 font-bold">Rp 333.000/bln</td>
-              <td class="py-2.5 px-3">8 – 15 device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">NEXUS</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">400 Mbps*</span>
+                  <span class="text-[11px] text-slate-400">(dari 300 Mbps)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5 flex" title="300 Mbps dasar + 100 Mbps Free Upgrade (Skala 0 - 1000 Mbps)">
+                  <div class="h-full bg-purple-600" style="width: 30%"></div>
+                  <div class="h-full bg-lime-400" style="width: 10%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 333.000/bln</td>
+              <td class="py-3 px-3">8 – 15 device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">PRIME</td>
-              <td class="py-2.5 px-3">500 Mbps</td>
-              <td class="py-2.5 px-3 font-bold">Rp 555.000/bln</td>
-              <td class="py-2.5 px-3">10 – 15+ device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">PRIME</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">500 Mbps</span>
+                  <span class="text-[11px] text-slate-400">50% dari 1 Gbps</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5" title="500 Mbps dari skala 1000 Mbps">
+                  <div class="h-full bg-gradient-to-r from-purple-700 to-purple-500 rounded-full" style="width: 50%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 555.000/bln</td>
+              <td class="py-3 px-3">10 – 15+ device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">WONDER</td>
-              <td class="py-2.5 px-3">750 Mbps</td>
-              <td class="py-2.5 px-3 font-bold">Rp 721.500/bln</td>
-              <td class="py-2.5 px-3">15 – 25+ device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">WONDER</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">750 Mbps</span>
+                  <span class="text-[11px] text-slate-400">75% dari 1 Gbps</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5" title="750 Mbps dari skala 1000 Mbps">
+                  <div class="h-full bg-gradient-to-r from-purple-700 to-purple-500 rounded-full" style="width: 75%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 721.500/bln</td>
+              <td class="py-3 px-3">15 – 25+ device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="hover:bg-lavender/50">
-              <td class="py-2.5 px-3 font-bold text-midnight">ULTRA</td>
-              <td class="py-2.5 px-3">1 Gbps</td>
-              <td class="py-2.5 px-3 font-bold">Rp 943.500/bln</td>
-              <td class="py-2.5 px-3">20 – 30+ device</td>
-              <td class="py-2.5 px-3 text-slate-500">Tidak (Add-on)</td>
+              <td class="py-3 px-3 font-bold text-midnight">ULTRA</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-midnight">1 Gbps</span>
+                  <span class="text-[11px] font-semibold text-purple-700">1000 Mbps (Max)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-1.5" title="1 Gbps (1000 Mbps)">
+                  <div class="h-full bg-gradient-to-r from-purple-800 via-purple-600 to-lime-400 rounded-full" style="width: 100%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold">Rp 943.500/bln</td>
+              <td class="py-3 px-3">20 – 30+ device</td>
+              <td class="py-3 px-3 text-slate-500">Tidak (Add-on)</td>
             </tr>
             <tr class="bg-purple-50/40 hover:bg-purple-50">
-              <td class="py-2.5 px-3 font-bold text-purple-900">My Gamers 350</td>
-              <td class="py-2.5 px-3">Up to 350 Mbps</td>
-              <td class="py-2.5 px-3 font-bold text-purple-900">Rp 444.000/bln</td>
-              <td class="py-2.5 px-3">8 – 15 device</td>
-              <td class="py-2.5 px-3 font-bold text-lime-700">Ya (Gratis)</td>
+              <td class="py-3 px-3 font-bold text-purple-900">My Gamers 350</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-purple-900">Up to 350 Mbps</span>
+                  <span class="text-[11px] text-purple-600">35% dari 1 Gbps</span>
+                </div>
+                <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden mt-1.5" title="Up to 350 Mbps dari skala 1000 Mbps">
+                  <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full" style="width: 35%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold text-purple-900">Rp 444.000/bln</td>
+              <td class="py-3 px-3">8 – 15 device</td>
+              <td class="py-3 px-3 font-bold text-lime-700">Ya (Gratis)</td>
             </tr>
             <tr class="bg-purple-50/40 hover:bg-purple-50">
-              <td class="py-2.5 px-3 font-bold text-purple-900">My Gamers GOLD</td>
-              <td class="py-2.5 px-3">500 Mbps</td>
-              <td class="py-2.5 px-3 font-bold text-purple-900">Rp 610.500/bln</td>
-              <td class="py-2.5 px-3">10 – 20 device</td>
-              <td class="py-2.5 px-3 font-bold text-lime-700">Ya (Gratis)</td>
+              <td class="py-3 px-3 font-bold text-purple-900">My Gamers GOLD</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-purple-900">500 Mbps</span>
+                  <span class="text-[11px] text-purple-600">50% dari 1 Gbps</span>
+                </div>
+                <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden mt-1.5" title="500 Mbps dari skala 1000 Mbps">
+                  <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full" style="width: 50%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold text-purple-900">Rp 610.500/bln</td>
+              <td class="py-3 px-3">10 – 20 device</td>
+              <td class="py-3 px-3 font-bold text-lime-700">Ya (Gratis)</td>
             </tr>
             <tr class="bg-purple-50/40 hover:bg-purple-50">
-              <td class="py-2.5 px-3 font-bold text-purple-900">My DIAMOND Gamers</td>
-              <td class="py-2.5 px-3">750 Mbps</td>
-              <td class="py-2.5 px-3 font-bold text-purple-900">Rp 777.000/bln</td>
-              <td class="py-2.5 px-3">15 – 25+ device</td>
-              <td class="py-2.5 px-3 font-bold text-lime-700">Ya (Gratis)</td>
+              <td class="py-3 px-3 font-bold text-purple-900">My DIAMOND Gamers</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-purple-900">750 Mbps</span>
+                  <span class="text-[11px] text-purple-600">75% dari 1 Gbps</span>
+                </div>
+                <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden mt-1.5" title="750 Mbps dari skala 1000 Mbps">
+                  <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full" style="width: 75%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold text-purple-900">Rp 777.000/bln</td>
+              <td class="py-3 px-3">15 – 25+ device</td>
+              <td class="py-3 px-3 font-bold text-lime-700">Ya (Gratis)</td>
             </tr>
             <tr class="bg-purple-50/40 hover:bg-purple-50">
-              <td class="py-2.5 px-3 font-bold text-purple-900">My PLATINUM Gamers</td>
-              <td class="py-2.5 px-3">1 Gbps</td>
-              <td class="py-2.5 px-3 font-bold text-purple-900">Rp 999.000/bln</td>
-              <td class="py-2.5 px-3">20 – 30+ device</td>
-              <td class="py-2.5 px-3 font-bold text-lime-700">Ya (Gratis)</td>
+              <td class="py-3 px-3 font-bold text-purple-900">My PLATINUM Gamers</td>
+              <td class="py-3 px-3">
+                <div class="flex items-baseline justify-between gap-1.5">
+                  <span class="font-bold text-purple-900">1 Gbps</span>
+                  <span class="text-[11px] font-semibold text-purple-700">1000 Mbps (Max)</span>
+                </div>
+                <div class="w-full h-2 bg-purple-100 rounded-full overflow-hidden mt-1.5" title="1 Gbps (1000 Mbps)">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 via-purple-600 to-lime-400 rounded-full" style="width: 100%"></div>
+                </div>
+              </td>
+              <td class="py-3 px-3 font-bold text-purple-900">Rp 999.000/bln</td>
+              <td class="py-3 px-3">20 – 30+ device</td>
+              <td class="py-3 px-3 font-bold text-lime-700">Ya (Gratis)</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded-full bg-purple-600 inline-block"></span> Kecepatan Dasar</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded-full bg-lime-400 inline-block"></span> Bonus Free Upgrade 6 Bulan</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 inline-block"></span> My Gamers Series</span>
       </div>
     </div>
   </section>
@@ -1677,17 +1798,14 @@
 
         <!-- Mobile Swipe Hint -->
         <p class="sm:hidden text-[11px] font-semibold text-lime-800 text-center mb-2.5">
-          ← Geser kiri atau kanan untuk melihat pilihan paket →
+          ← Geser kiri/kanan atau ketuk kartu untuk memilih →
         </p>
 
-        <!-- 3D Horizontal Carousel Track (Paket Sahabat di Tengah - Index 2) -->
-        <div class="carousel-3d-stage py-4">
-          <div
-            id="paketHematSlider"
-            class="flex items-center gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-[10%] sm:px-[28%] lg:px-[34%] py-3"
-          >
+        <!-- 3D Infinite Loop Carousel Stage (Paket Sahabat di Tengah - Index 2) -->
+        <div id="paketHematStage" class="carousel-3d-stage py-4 cursor-grab active:cursor-grabbing">
+          <div id="paketHematSlider" class="carousel-3d-track">
             <!-- 1. Ringan -->
-            <article data-slide-idx="0" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+            <article data-slide-idx="0" class="card-3d-item w-[76vw] max-w-[268px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ringan</p>
                 <p class="font-display font-extrabold text-3xl text-midnight mt-2">10 Mbps</p>
@@ -1703,7 +1821,7 @@
             </article>
 
             <!-- 2. Pas -->
-            <article data-slide-idx="1" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+            <article data-slide-idx="1" class="card-3d-item w-[76vw] max-w-[268px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Pas</p>
                 <p class="font-display font-extrabold text-3xl text-midnight mt-2">20 Mbps</p>
@@ -1719,9 +1837,9 @@
             </article>
 
             <!-- 3. Paket Sahabat (TENGAH / CENTER) -->
-            <article data-slide-idx="2" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[285px] sm:w-[290px] rounded-3xl bg-gradient-to-b from-purple-50 via-white to-lime-50/40 border-2 border-purple-500 p-6 text-center shadow-2xl flex flex-col justify-between relative cursor-pointer">
+            <article data-slide-idx="2" class="card-3d-item w-[78vw] max-w-[280px] sm:w-[290px] rounded-3xl bg-gradient-to-b from-purple-50 via-white to-lime-50/40 border-2 border-purple-500 p-6 text-center shadow-2xl flex flex-col justify-between cursor-pointer">
               <div class="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-purple-600 text-white shadow">
+                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-purple-700 to-purple-600 text-white shadow whitespace-nowrap">
                   ★ PILIHAN FAVORIT
                 </span>
               </div>
@@ -1739,7 +1857,7 @@
             </article>
 
             <!-- 4. Favor -->
-            <article data-slide-idx="3" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+            <article data-slide-idx="3" class="card-3d-item w-[76vw] max-w-[268px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Favor</p>
                 <p class="font-display font-extrabold text-3xl text-midnight mt-2">30 Mbps</p>
@@ -1755,7 +1873,7 @@
             </article>
 
             <!-- 5. Ekonomis -->
-            <article data-slide-idx="4" class="card-3d-item snap-center shrink-0 w-[80vw] max-w-[270px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
+            <article data-slide-idx="4" class="card-3d-item w-[76vw] max-w-[268px] sm:w-[275px] rounded-3xl bg-white border border-lime-200 p-6 text-center shadow-lg flex flex-col justify-between cursor-pointer">
               <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-lime-700">Ekonomis</p>
                 <p class="font-display font-extrabold text-3xl text-midnight mt-2">50 Mbps</p>
@@ -1769,6 +1887,31 @@
               </div>
               <button type="button" onclick="selectPackageWA('Paket Hemat Ekonomis (Opsi Add-On 75 Mbps)','50 Mbps','Rp166.500/bln (Add-on +Rp12.333/bln jadi 75 Mbps inc. PPN)')" class="mt-5 w-full rounded-full bg-midnight hover:bg-purple-900 text-white font-bold text-xs py-3 shadow-md cursor-pointer">Tanya Paket Ini</button>
             </article>
+          </div>
+
+          <!-- Mobile Prev/Next Buttons -->
+          <div class="flex sm:hidden items-center justify-center gap-4 mt-2">
+            <button
+              type="button"
+              onclick="slidePaketHemat(-1)"
+              aria-label="Geser Paket Hemat ke Kiri"
+              class="w-10 h-10 rounded-full bg-white hover:bg-midnight text-midnight hover:text-white border border-lime-300 shadow-sm flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <div class="flex items-center gap-1.5" id="paketHematDotsMobile"></div>
+            <button
+              type="button"
+              onclick="slidePaketHemat(1)"
+              aria-label="Geser Paket Hemat ke Kanan"
+              class="w-10 h-10 rounded-full bg-white hover:bg-midnight text-midnight hover:text-white border border-lime-300 shadow-sm flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1903,110 +2046,173 @@
     }
 
     let currentPaketHematIdx = 2; // Default tengah: Paket Sahabat (75 Mbps)
+    let paketHematDragged = false;
 
-    function updatePaketHemat3D() {
+    function getCircularOffset(idx, activeIdx, total) {
+      let diff = (idx - activeIdx) % total;
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+      return diff;
+    }
+
+    function updatePaketHemat3D(dragProgress) {
       const slider = document.getElementById('paketHematSlider');
       if (!slider) return;
       const cards = Array.from(slider.querySelectorAll('article'));
-      if (cards.length === 0) return;
+      const total = cards.length;
+      if (total === 0) return;
 
-      const sliderRect = slider.getBoundingClientRect();
-      const sliderCenter = sliderRect.left + sliderRect.width / 2;
-      let closestIdx = 0;
-      let closestDist = Infinity;
+      const isMobile = window.innerWidth < 640;
+      const spacingX = isMobile ? 210 : 255;
+      const extraShift = typeof dragProgress === 'number' ? dragProgress : 0;
 
       cards.forEach(function (card, idx) {
-        const rect = card.getBoundingClientRect();
-        const cardCenter = rect.left + rect.width / 2;
-        const offset = (cardCenter - sliderCenter) / (rect.width || 270);
-        const absOffset = Math.abs(offset);
+        const rel = getCircularOffset(idx, currentPaketHematIdx, total) + extraShift;
+        const absRel = Math.abs(rel);
 
-        if (absOffset < closestDist) {
-          closestDist = absOffset;
-          closestIdx = idx;
-        }
-
-        const clamped = Math.max(-2.2, Math.min(2.2, offset));
-        const scale = Math.max(0.84, 1 - absOffset * 0.1);
-        const rotateY = -clamped * 16;
-        const translateZ = -absOffset * 38;
-        const opacity = Math.max(0.55, 1 - absOffset * 0.25);
+        const translateX = rel * spacingX;
+        const translateZ = -absRel * 90;
+        const rotateY = -rel * 22;
+        const scale = Math.max(0.76, 1 - absRel * 0.12);
+        const opacity = absRel > 2.3 ? 0 : Math.max(0.42, 1 - absRel * 0.28);
 
         card.style.transform =
-          'perspective(1100px) translateZ(' + translateZ.toFixed(1) + 'px) rotateY(' + rotateY.toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+          'translate(-50%, -50%) translate3d(' +
+          translateX.toFixed(1) + 'px, 0px, ' +
+          translateZ.toFixed(1) + 'px) rotateY(' +
+          rotateY.toFixed(1) + 'deg) scale(' +
+          scale.toFixed(3) + ')';
         card.style.opacity = opacity.toFixed(2);
-        card.style.zIndex = String(20 - Math.round(absOffset * 5));
+        card.style.zIndex = String(30 - Math.round(absRel * 10));
+        card.style.pointerEvents = absRel > 2.2 ? 'none' : 'auto';
       });
 
-      currentPaketHematIdx = closestIdx;
-
-      const dotsWrap = document.getElementById('paketHematDots');
-      if (dotsWrap) {
+      ['paketHematDots', 'paketHematDotsMobile'].forEach(function (wrapId) {
+        const dotsWrap = document.getElementById(wrapId);
+        if (!dotsWrap) return;
         dotsWrap.querySelectorAll('button').forEach(function (dot, idx) {
-          if (idx === closestIdx) {
+          if (idx === currentPaketHematIdx) {
             dot.className = 'w-6 h-2.5 rounded-full bg-purple-700 transition-all cursor-pointer';
           } else {
             dot.className = 'w-2.5 h-2.5 rounded-full bg-lime-300 hover:bg-purple-400 transition-all cursor-pointer';
           }
         });
-      }
-    }
-
-    function goToPaketHematSlide(index, smooth) {
-      const slider = document.getElementById('paketHematSlider');
-      if (!slider) return;
-      const cards = slider.querySelectorAll('article');
-      if (cards.length === 0) return;
-      const targetIdx = Math.max(0, Math.min(cards.length - 1, index));
-      const targetCard = cards[targetIdx];
-      const targetLeft = targetCard.offsetLeft - (slider.clientWidth - targetCard.offsetWidth) / 2;
-      slider.scrollTo({
-        left: targetLeft,
-        behavior: smooth ? 'smooth' : 'auto'
       });
     }
 
+    function goToPaketHematSlide(index) {
+      const slider = document.getElementById('paketHematSlider');
+      if (!slider) return;
+      const total = slider.querySelectorAll('article').length;
+      if (total === 0) return;
+      currentPaketHematIdx = ((index % total) + total) % total;
+      updatePaketHemat3D(0);
+    }
+
     function slidePaketHemat(direction) {
-      goToPaketHematSlide(currentPaketHematIdx + direction, true);
+      goToPaketHematSlide(currentPaketHematIdx + direction);
     }
 
     (function initPaketHematCarousel() {
+      const stage = document.getElementById('paketHematStage');
       const slider = document.getElementById('paketHematSlider');
-      const dotsWrap = document.getElementById('paketHematDots');
-      if (!slider) return;
+      if (!stage || !slider) return;
       const cards = Array.from(slider.querySelectorAll('article'));
 
-      if (dotsWrap) {
+      ['paketHematDots', 'paketHematDotsMobile'].forEach(function (wrapId) {
+        const dotsWrap = document.getElementById(wrapId);
+        if (!dotsWrap) return;
+        dotsWrap.innerHTML = '';
         cards.forEach(function (_, idx) {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.setAttribute('aria-label', 'Pilih slide paket ' + (idx + 1));
-          dot.addEventListener('click', function () {
-            goToPaketHematSlide(idx, true);
+          dot.addEventListener('click', function (e) {
+            e.stopPropagation();
+            goToPaketHematSlide(idx);
           });
           dotsWrap.appendChild(dot);
         });
-      }
+      });
 
       cards.forEach(function (card, idx) {
         card.addEventListener('click', function (e) {
+          if (paketHematDragged) return;
           if (e.target.closest('button')) return;
           if (idx !== currentPaketHematIdx) {
-            goToPaketHematSlide(idx, true);
+            goToPaketHematSlide(idx);
           }
         });
       });
 
-      slider.addEventListener('scroll', updatePaketHemat3D, { passive: true });
-      window.addEventListener('resize', function () {
-        goToPaketHematSlide(currentPaketHematIdx, false);
-        updatePaketHemat3D();
+      // Pointer / Mouse / Touch Drag dengan Infinite Loop
+      let isPointerDown = false;
+      let startX = 0;
+      let currentDeltaX = 0;
+
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        isPointerDown = true;
+        paketHematDragged = false;
+        startX = e.clientX;
+        currentDeltaX = 0;
+        cards.forEach(function (c) {
+          c.style.transition = 'none';
+        });
       });
 
-      requestAnimationFrame(function () {
-        goToPaketHematSlide(2, false);
-        updatePaketHemat3D();
+      window.addEventListener('pointermove', function (e) {
+        if (!isPointerDown) return;
+        currentDeltaX = e.clientX - startX;
+        if (Math.abs(currentDeltaX) > 6) {
+          paketHematDragged = true;
+        }
+        const dragStep = currentDeltaX / (window.innerWidth < 640 ? 210 : 255);
+        updatePaketHemat3D(dragStep);
       });
+
+      function endPointerDrag() {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        cards.forEach(function (c) {
+          c.style.transition = '';
+        });
+
+        if (currentDeltaX <= -45) {
+          slidePaketHemat(1);
+        } else if (currentDeltaX >= 45) {
+          slidePaketHemat(-1);
+        } else {
+          updatePaketHemat3D(0);
+        }
+
+        setTimeout(function () {
+          paketHematDragged = false;
+        }, 60);
+      }
+
+      window.addEventListener('pointerup', endPointerDrag);
+      window.addEventListener('pointercancel', endPointerDrag);
+
+      // Dukungan scroll horizontal trackpad / wheel
+      let wheelCooldown = false;
+      stage.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
+          e.preventDefault();
+          if (wheelCooldown) return;
+          wheelCooldown = true;
+          slidePaketHemat(e.deltaX > 0 ? 1 : -1);
+          setTimeout(function () {
+            wheelCooldown = false;
+          }, 320);
+        }
+      }, { passive: false });
+
+      window.addEventListener('resize', function () {
+        updatePaketHemat3D(0);
+      });
+
+      updatePaketHemat3D(0);
     })();
 
     // =========================================================================
