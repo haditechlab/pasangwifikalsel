@@ -178,6 +178,10 @@
     .tilt-3d-inner {
       transform: translateZ(18px);
     }
+    html { scroll-padding-top: 90px; }
+    .carousel-3d-stage { padding-top: 1.5rem; }
+    .dd-panel { visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+    .dd:hover .dd-panel, .dd:focus-within .dd-panel { visibility: visible; opacity: 1; transform: translateY(0); }
   </style>
 
   <!-- Structured Data: WebSite (Site Name), SiteNavigationElement (Sitelinks), LocalBusiness & FAQPage -->
@@ -339,13 +343,11 @@
       </a>
 
       <!-- Desktop Navigation (Optimized Anchor Labels for Google Sitelinks) -->
-      <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-4 text-[13px] font-semibold text-slate-700 whitespace-nowrap">
+      <nav aria-label="Navigasi Utama" class="hidden xl:flex items-center gap-5 text-[13px] font-semibold text-slate-700 whitespace-nowrap">
         <a href="#cek-area" class="hover:text-purple-600 transition-colors">Cek Area</a>
-        <a href="#paket" class="hover:text-purple-600 transition-colors">Paket &amp; Harga</a>
-        <a href="#paket-hemat" class="hover:text-purple-600 transition-colors">Paket Hemat</a>
-        <a href="#wilayah-layanan" class="hover:text-purple-600 transition-colors">Wilayah Layanan</a>
-        <a href="#cara-pasang" class="hover:text-purple-600 transition-colors">Cara Daftar</a>
-        <a href="#faq" class="hover:text-purple-600 transition-colors">FAQ</a>
+        <div class="dd relative"><button type="button" class="inline-flex items-center gap-1 hover:text-purple-600 py-2" aria-haspopup="true">Paket &amp; Harga <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="dd-panel absolute left-0 top-full pt-2 w-60"><div class="bg-white rounded-2xl border border-purple-100 shadow-xl p-2"><a href="#group-reguler" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Internet Reguler (NEO–ULTRA)</a><a href="#group-gamer" class="block px-3 py-2 rounded-xl hover:bg-purple-50">My Gamers Series</a><a href="#paket-hemat" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Paket Hemat (Cluster Spesial)</a></div></div></div>
+        <div class="dd relative"><button type="button" class="inline-flex items-center gap-1 hover:text-purple-600 py-2" aria-haspopup="true">Wilayah Layanan <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="dd-panel absolute left-0 top-full pt-2 w-56"><div class="bg-white rounded-2xl border border-purple-100 shadow-xl p-2"><a href="#wilayah-layanan" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Banjarmasin</a><a href="#wilayah-layanan" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Banjarbaru</a><a href="#wilayah-layanan" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Martapura</a><a href="#wilayah-layanan" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Kab. Banjar &amp; Batola</a></div></div></div>
+        <div class="dd relative"><button type="button" class="inline-flex items-center gap-1 hover:text-purple-600 py-2" aria-haspopup="true">Bantuan <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="dd-panel absolute right-0 top-full pt-2 w-48"><div class="bg-white rounded-2xl border border-purple-100 shadow-xl p-2"><a href="#cara-pasang" class="block px-3 py-2 rounded-xl hover:bg-purple-50">Cara Daftar</a><a href="#faq" class="block px-3 py-2 rounded-xl hover:bg-purple-50">FAQ</a></div></div></div>
       </nav>
 
       <!-- Header Actions -->
@@ -378,13 +380,12 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-purple-100 px-4 py-4 space-y-2 shadow-lg">
-      <a href="#cek-area" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Cek Area &amp; Cluster Kalsel</a>
-      <a href="#paket" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Paket &amp; Harga WiFi MyRepublic</a>
-      <a href="#paket-hemat" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Paket Hemat</a>
-      <a href="#wilayah-layanan" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Wilayah Banjarmasin &amp; Banjarbaru</a>
-      <a href="#cara-pasang" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">Cara Pendaftaran</a>
-      <a href="#faq" class="block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600">FAQ / Tanya Jawab</a>
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-purple-100 px-4 py-4 space-y-1 shadow-lg max-h-[75vh] overflow-y-auto">
+      <a href="#cek-area" class="mm-link block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50">Cek Area &amp; Cluster Kalsel</a>
+      <details class="group"><summary class="flex items-center justify-between py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 cursor-pointer list-none">Paket &amp; Harga <svg class="w-4 h-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="ml-4 pl-3 border-l-2 border-purple-100 space-y-0.5 pb-1"><a href="#group-reguler" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Internet Reguler</a><a href="#group-gamer" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">My Gamers Series</a><a href="#paket-hemat" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Paket Hemat</a></div></details>
+      <details class="group"><summary class="flex items-center justify-between py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50 cursor-pointer list-none">Wilayah Layanan <svg class="w-4 h-4 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="ml-4 pl-3 border-l-2 border-purple-100 space-y-0.5 pb-1"><a href="#wilayah-layanan" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Banjarmasin</a><a href="#wilayah-layanan" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Banjarbaru</a><a href="#wilayah-layanan" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Martapura</a><a href="#wilayah-layanan" class="mm-link block py-2 px-3 rounded-lg text-sm text-slate-600 hover:bg-purple-50">Kab. Banjar &amp; Batola</a></div></details>
+      <a href="#cara-pasang" class="mm-link block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50">Cara Pendaftaran</a>
+      <a href="#faq" class="mm-link block py-2.5 px-3 rounded-xl font-semibold text-slate-700 hover:bg-purple-50">FAQ / Tanya Jawab</a>
     </div>
   </header>
 
@@ -2003,246 +2004,415 @@
 
   <!-- APPLICATION LOGIC -->
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI WHATSAPP, UTM TRACKING & GOOGLE SHEETS CSV
-    // =========================================================================
-    const WA_PHONE = '6281347536097';
-    const SALES_ID = 'D6305858';
-    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_lxGg_M13ApiiywG3FXwr5wqTuZkmVt0wAaaYJ887wmB8FrnPBTjzX7nVgdM3oR1_K_eWxwGCGYvh/pub?gid=2127933010&single=true&output=csv';
+/* PasangWiFiKalsel - script lengkap (pengganti seluruh <script> logika di akhir body) */
+const WA_PHONE = '6281347536097';
+const SALES_ID = 'D6305858';
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_lxGg_M13ApiiywG3FXwr5wqTuZkmVt0wAaaYJ887wmB8FrnPBTjzX7nVgdM3oR1_K_eWxwGCGYvh/pub?gid=2127933010&single=true&output=csv';
+const $ = function (id) { return document.getElementById(id); };
 
-    function sanitizeText(str, maxLen = 180) {
-      if (str === null || str === undefined) return '';
-      return String(str).replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+function sanitizeText(s, max) {
+  if (s === null || s === undefined) return '';
+  return String(s).replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, max || 180);
+}
+function getUtmFooter() {
+  try {
+    const p = new URLSearchParams(window.location.search), parts = [];
+    const s = sanitizeText(p.get('utm_source'), 60), m = sanitizeText(p.get('utm_medium'), 60), c = sanitizeText(p.get('utm_campaign'), 80);
+    if (s) parts.push('source=' + s);
+    if (m) parts.push('medium=' + m);
+    if (c) parts.push('campaign=' + c);
+    return parts.length ? '\n\n[Ref: ' + parts.join(' | ') + ']' : '';
+  } catch (e) { return ''; }
+}
+function openWhatsAppGeneral(message) {
+  const text = String(message || '').trim() + getUtmFooter();
+  window.open('https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+}
+function selectPackageWA(name, speed, price) {
+  openWhatsAppGeneral([
+    'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
+    'saya tertarik dengan paket MyRepublic berikut:',
+    '• Paket: *' + name + '*',
+    '• Kecepatan: *' + speed + '*',
+    '• Harga (inc. PPN 11%): *' + price + '*',
+    '',
+    'Mohon bantu cek area dan info S&K pemasangan di alamat saya.'
+  ].join('\n'));
+}
+
+/* ===== 1. Carousel Paket Hemat (infinite loop) ===== */
+let currentPaketHematIdx = 2;
+let paketHematDragged = false;
+let paketHematAutoplay = null;
+
+function getCircularOffset(idx, active, total) {
+  let d = (idx - active) % total;
+  if (d > total / 2) d -= total;
+  if (d < -total / 2) d += total;
+  return d;
+}
+function updatePaketHemat3D(dragProgress) {
+  const slider = $('paketHematSlider');
+  if (!slider) return;
+  const cards = Array.from(slider.querySelectorAll('article'));
+  const total = cards.length;
+  if (!total) return;
+  const mobile = window.innerWidth < 640;
+  const spacing = mobile ? 185 : 255;
+  const shift = typeof dragProgress === 'number' ? dragProgress : 0;
+
+  cards.forEach(function (card, idx) {
+    let rel = getCircularOffset(idx, currentPaketHematIdx, total) + shift;
+    while (rel > total / 2) rel -= total;
+    while (rel < -total / 2) rel += total;
+    const abs = Math.abs(rel);
+    const wrapped = typeof card._rel === 'number' && Math.abs(rel - card._rel) > total / 2;
+    if (wrapped) card.style.transition = 'none';
+    card._rel = rel;
+    card.style.transform = 'translate(-50%, -50%) translate3d(' + (rel * spacing).toFixed(1) + 'px, 0px, ' +
+      (-abs * (mobile ? 75 : 90)).toFixed(1) + 'px) rotateY(' + (-rel * (mobile ? 18 : 22)).toFixed(1) +
+      'deg) scale(' + Math.max(0.76, 1 - abs * 0.12).toFixed(3) + ')';
+    card.style.opacity = (abs > 2.3 ? 0 : Math.max(0.45, 1 - abs * 0.28)).toFixed(2);
+    card.style.zIndex = String(30 - Math.round(abs * 10));
+    card.style.pointerEvents = abs > 2.2 ? 'none' : 'auto';
+    if (wrapped) { void card.offsetWidth; card.style.transition = ''; }
+  });
+
+  ['paketHematDots', 'paketHematDotsMobile'].forEach(function (id) {
+    const wrap = $(id);
+    if (!wrap) return;
+    wrap.querySelectorAll('button').forEach(function (dot, i) {
+      dot.className = i === currentPaketHematIdx
+        ? 'w-6 h-2.5 rounded-full bg-purple-700 transition-all cursor-pointer'
+        : 'w-2.5 h-2.5 rounded-full bg-lime-300 hover:bg-purple-400 transition-all cursor-pointer';
+    });
+  });
+}
+function goToPaketHemat(idx) {
+  const total = document.querySelectorAll('#paketHematSlider article').length;
+  if (!total) return;
+  currentPaketHematIdx = ((idx % total) + total) % total;
+  updatePaketHemat3D(0);
+}
+function slidePaketHemat(dir) { goToPaketHemat(currentPaketHematIdx + dir); }
+
+(function initPaketHemat() {
+  const stage = $('paketHematStage'), slider = $('paketHematSlider');
+  if (!stage || !slider) return;
+  const cards = Array.from(slider.querySelectorAll('article'));
+
+  function stopAutoplay() { if (paketHematAutoplay) { clearInterval(paketHematAutoplay); paketHematAutoplay = null; } }
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restartAutoplay() {
+    stopAutoplay();
+    if (reduce) return;
+    paketHematAutoplay = setInterval(function () { slidePaketHemat(1); }, 4500);
+  }
+
+  ['paketHematDots', 'paketHematDotsMobile'].forEach(function (id) {
+    const wrap = $(id);
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    cards.forEach(function (_, i) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Paket hemat ' + (i + 1));
+      b.addEventListener('click', function () { goToPaketHemat(i); restartAutoplay(); });
+      wrap.appendChild(b);
+    });
+  });
+
+  cards.forEach(function (card, i) {
+    card.addEventListener('click', function (e) {
+      if (paketHematDragged || e.target.closest('button')) return;
+      goToPaketHemat(i); restartAutoplay();
+    });
+  });
+
+  let dragging = false, startX = 0, startY = 0, deltaX = 0, axis = null;
+  const step = function () { return window.innerWidth < 640 ? 185 : 255; };
+
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('button')) return;
+    dragging = true; axis = null; deltaX = 0;
+    startX = e.clientX; startY = e.clientY;
+    paketHematDragged = false;
+    stopAutoplay();
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!axis) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (axis === 'x') cards.forEach(function (c) { c.classList.add('is-dragging'); });
     }
-
-    function getUtmFooter() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const source = sanitizeText(params.get('utm_source'), 60);
-        const medium = sanitizeText(params.get('utm_medium'), 60);
-        const campaign = sanitizeText(params.get('utm_campaign'), 80);
-        const parts = [];
-        if (source) parts.push('source=' + source);
-        if (medium) parts.push('medium=' + medium);
-        if (campaign) parts.push('campaign=' + campaign);
-        return parts.length > 0 ? '\n\n[Ref: ' + parts.join(' | ') + ']' : '';
-      } catch (e) {
-        return '';
-      }
+    if (axis === 'y') { dragging = false; return; }
+    paketHematDragged = true;
+    deltaX = dx;
+    updatePaketHemat3D(dx / step());
+  });
+  function endDrag() {
+    if (!dragging && axis !== 'x') return;
+    const horizontal = axis === 'x';
+    dragging = false; axis = null;
+    cards.forEach(function (c) { c.classList.remove('is-dragging'); });
+    if (horizontal) {
+      if (deltaX <= -35) slidePaketHemat(1);
+      else if (deltaX >= 35) slidePaketHemat(-1);
+      else updatePaketHemat3D(0);
     }
+    setTimeout(function () { paketHematDragged = false; }, 80);
+    restartAutoplay();
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', function (e) {
+    if (paketHematDragged) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
-    function openWhatsAppGeneral(message) {
-      const cleanMessage = String(message || '').trim();
-      const fullText = cleanMessage + getUtmFooter();
-      const url = 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(fullText);
-      window.open(url, '_blank', 'noopener,noreferrer');
+  let lock = false;
+  stage.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
+      e.preventDefault();
+      if (lock) return;
+      lock = true;
+      slidePaketHemat(e.deltaX > 0 ? 1 : -1);
+      setTimeout(function () { lock = false; }, 320);
     }
+  }, { passive: false });
 
-    function selectPackageWA(pkgName, speed, price) {
-      const msg = [
-        'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
-        'saya tertarik dengan paket MyRepublic berikut:',
-        '• Paket: *' + pkgName + '*',
-        '• Kecepatan: *' + speed + '*',
-        '• Harga (inc. PPN 11%): *' + price + '*',
-        '',
-        'Mohon bantu cek area dan info S&K pemasangan di alamat saya.'
-      ].join('\n');
-      openWhatsAppGeneral(msg);
-    }
+  stage.addEventListener('mouseenter', stopAutoplay);
+  stage.addEventListener('mouseleave', restartAutoplay);
+  window.addEventListener('resize', function () { updatePaketHemat3D(0); });
+  updatePaketHemat3D(0);
+  restartAutoplay();
+})();
 
-    let currentPaketHematIdx = 2; // Default tengah: Paket Sahabat (75 Mbps)
-    let paketHematDragged = false;
+/* ===== 1B. Tilt 3D kartu paket ===== */
+(function () {
+  document.querySelectorAll('.tilt-3d-card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(1000px) rotateX(' + (-y * 12).toFixed(2) + 'deg) rotateY(' + (x * 12).toFixed(2) + 'deg) translateY(-6px) scale(1.015)';
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+    });
+  });
+})();
 
-    function getCircularOffset(idx, activeIdx, total) {
-      let diff = (idx - activeIdx) % total;
-      if (diff > total / 2) diff -= total;
-      if (diff < -total / 2) diff += total;
-      return diff;
-    }
+/* ===== 2. Menu mobile ===== */
+(function () {
+  const btn = $('mobileMenuBtn'), menu = $('mobileMenu');
+  if (!btn || !menu) return;
+  function setOpen(o) { menu.classList.toggle('hidden', !o); btn.setAttribute('aria-expanded', String(o)); }
+  btn.addEventListener('click', function () { setOpen(menu.classList.contains('hidden')); });
+  menu.querySelectorAll('.mm-link').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
 
-    function updatePaketHemat3D(dragProgress) {
-      const slider = document.getElementById('paketHematSlider');
-      if (!slider) return;
-      const cards = Array.from(slider.querySelectorAll('article'));
-      const total = cards.length;
-      if (total === 0) return;
-
-      const isMobile = window.innerWidth < 640;
-      const spacingX = isMobile ? 185 : 255;
-      const extraShift = typeof dragProgress === 'number' ? dragProgress : 0;
-
-      cards.forEach(function (card, idx) {
-        const rel = getCircularOffset(idx, currentPaketHematIdx, total) + extraShift;
-        const absRel = Math.abs(rel);
-
-        const translateX = rel * spacingX;
-        const translateZ = -absRel * (isMobile ? 75 : 90);
-        const rotateY = -rel * (isMobile ? 18 : 22);
-        const scale = Math.max(0.76, 1 - absRel * 0.12);
-        const opacity = absRel > 2.3 ? 0 : Math.max(0.45, 1 - absRel * 0.28);
-
-        card.style.transform =
-          'translate(-50%, -50%) translate3d(' +
-          translateX.toFixed(1) + 'px, 0px, ' +
-          translateZ.toFixed(1) + 'px) rotateY(' +
-          rotateY.toFixed(1) + 'deg) scale(' +
-          scale.toFixed(3) + ')';
-        card.style.opacity = opacity.toFixed(2);
-        card.style.zIndex = String(30 - Math.round(absRel * 10));
-        card.style.pointerEvents = absRel > 2.2 ? 'none' : 'auto';
+/* ===== 3. Filter paket ===== */
+(function () {
+  const tabs = document.querySelectorAll('.pkg-tab');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      const f = b.dataset.filter;
+      tabs.forEach(function (t) {
+        const on = t === b;
+        t.classList.toggle('bg-midnight', on);
+        t.classList.toggle('text-white', on);
+        t.classList.toggle('text-slate-600', !on);
       });
+      $('group-reguler').classList.toggle('hidden', f === 'gamer');
+      $('group-gamer').classList.toggle('hidden', f === 'reguler');
+    });
+  });
+})();
 
-      ['paketHematDots', 'paketHematDotsMobile'].forEach(function (wrapId) {
-        const dotsWrap = document.getElementById(wrapId);
-        if (!dotsWrap) return;
-        dotsWrap.querySelectorAll('button').forEach(function (dot, idx) {
-          if (idx === currentPaketHematIdx) {
-            dot.className = 'w-6 h-2.5 rounded-full bg-purple-700 transition-all cursor-pointer';
-          } else {
-            dot.className = 'w-2.5 h-2.5 rounded-full bg-lime-300 hover:bg-purple-400 transition-all cursor-pointer';
-          }
-      // Touch & Mouse Drag dengan Deteksi Arah Geser (Anti-Freeze di Mobile)
-      let isDragging = false;
-      let startX = 0;
-      let startY = 0;
-      let currentDeltaX = 0;
-      let swipeAxis = null; // 'x' | 'y' | null
+/* ===== 4. Database area (Google Sheet CSV) ===== */
+let clusters = [];
+let dirCity = 'ALL';
+let dirLimit = 30;
+const DIR_STEP = 30;
 
-      function startDrag(clientX, clientY, target) {
-        if (target && target.closest('button')) return;
-        isDragging = true;
-        paketHematDragged = false;
-        swipeAxis = null;
-        startX = clientX;
-        startY = clientY;
-        currentDeltaX = 0;
-      }
+function parseCSV(t) {
+  const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) {
+      if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { r.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && t[i + 1] === '\n') i++;
+      r.push(c); c = ''; rows.push(r); r = [];
+    } else c += ch;
+  }
+  if (c || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+const norm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+function inCity(row, sel) {
+  if (sel === 'ALL') return true;
+  const a = norm(row.city), b = norm(sel);
+  return a === b || (a && b.indexOf(a) === 0) || (a && a.indexOf(b) === 0);
+}
+function setSheetStatus(ok, text) {
+  const dot = $('sheetStatusDot'), t = $('sheetStatusText');
+  if (dot) dot.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-lime-400' : 'bg-red-400');
+  if (t) t.textContent = text;
+}
+function loadClusters() {
+  fetch(SHEET_URL).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(function (txt) {
+    const rows = parseCSV(txt);
+    const head = (rows.shift() || []).map(norm);
+    const iN = head.indexOf('name'), iC = head.indexOf('city'), iS = head.indexOf('status');
+    clusters = rows.map(function (r) {
+      return { name: sanitizeText(r[iN < 0 ? 0 : iN], 120), city: sanitizeText(r[iC < 0 ? 1 : iC], 120), status: sanitizeText(r[iS < 0 ? 2 : iS], 80) };
+    }).filter(function (x) { return x.name; });
+    setSheetStatus(true, 'Database area aktif: ' + clusters.length + ' lokasi');
+    renderDirectory();
+  }).catch(function () {
+    setSheetStatus(false, 'Database area gagal dimuat. Tetap bisa cek area via WhatsApp.');
+    const b = $('directoryCountBadge'); if (b) b.textContent = 'Tidak tersedia';
+  });
+}
 
-      function moveDrag(clientX, clientY, preventDefaultFn) {
-        if (!isDragging) return;
-        const dx = clientX - startX;
-        const dy = clientY - startY;
+function renderDirectory() {
+  const grid = $('clusterDirectoryGrid'), badge = $('directoryCountBadge'), more = $('loadMoreClustersBtn');
+  if (!grid) return;
+  const list = clusters.filter(function (x) { return inCity(x, dirCity); });
+  grid.innerHTML = '';
+  list.slice(0, dirLimit).forEach(function (x) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'text-left px-3.5 py-2.5 rounded-xl bg-lavender hover:bg-purple-100 border border-purple-100 transition cursor-pointer';
+    const n = document.createElement('span'); n.className = 'block text-xs sm:text-sm font-bold text-midnight'; n.textContent = x.name;
+    const c = document.createElement('span'); c.className = 'block text-[11px] text-slate-500'; c.textContent = x.city + (x.status ? ' • ' + x.status : '');
+    b.appendChild(n); b.appendChild(c);
+    b.addEventListener('click', function () {
+      $('clusterInput').value = x.name;
+      evaluateCoverage(true);
+      const s = $('coverageResultCard'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    grid.appendChild(b);
+  });
+  if (badge) badge.textContent = list.length + ' lokasi';
+  if (more) more.classList.toggle('hidden', list.length <= dirLimit);
+}
+function loadMoreDirectoryClusters() { dirLimit += DIR_STEP; renderDirectory(); }
 
-        if (!swipeAxis) {
-          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-          swipeAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
-          if (swipeAxis === 'x') {
-            cards.forEach(function (c) {
-              c.classList.add('is-dragging');
-            });
-          }
-        }
-
-        if (swipeAxis === 'y') {
-          isDragging = false;
-          return;
-        }
-
-        if (preventDefaultFn) preventDefaultFn();
-        paketHematDragged = true;
-        currentDeltaX = dx;
-        const stepWidth = window.innerWidth < 640 ? 185 : 255;
-        updatePaketHemat3D(currentDeltaX / stepWidth);
-      }
-
-      function endDrag() {
-        if (!isDragging && swipeAxis !== 'x') return;
-        const wasHorizontal = swipeAxis === 'x';
-        isDragging = false;
-        swipeAxis = null;
-
-        cards.forEach(function (c) {
-          c.classList.remove('is-dragging');
-        });
-
-        if (wasHorizontal) {
-          if (currentDeltaX <= -35) {
-            slidePaketHemat(1);
-          } else if (currentDeltaX >= 35) {
-            slidePaketHemat(-1);
-          } else {
-            updatePaketHemat3D(0);
-          }
-        }
-
-        setTimeout(function () {
-          paketHematDragged = false;
-        }, 80);
-      }
-
-      // Native Touch Events (Optimal untuk Mobile Browser)
-      stage.addEventListener('touchstart', function (e) {
-        if (e.touches.length !== 1) return;
-        startDrag(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }, { passive: true });
-
-      stage.addEventListener('touchmove', function (e) {
-        if (!isDragging || e.touches.length !== 1) return;
-        moveDrag(e.touches[0].clientX, e.touches[0].clientY, function () {
-          if (e.cancelable) e.preventDefault();
-        });
-      }, { passive: false });
-
-      stage.addEventListener('touchend', endDrag, { passive: true });
-      stage.addEventListener('touchcancel', endDrag, { passive: true });
-
-      // Mouse Drag untuk Desktop
-      stage.addEventListener('mousedown', function (e) {
-        if (e.button !== 0) return;
-        startDrag(e.clientX, e.clientY, e.target);
+(function () {
+  const tabs = document.querySelectorAll('.dir-tab');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      dirCity = b.dataset.dirCity; dirLimit = DIR_STEP;
+      tabs.forEach(function (t) {
+        const on = t === b;
+        t.classList.toggle('bg-midnight', on); t.classList.toggle('text-white', on);
+        t.classList.toggle('bg-lavender', !on); t.classList.toggle('text-slate-700', !on);
       });
+      renderDirectory();
+    });
+  });
+})();
 
-      window.addEventListener('mousemove', function (e) {
-        if (!isDragging) return;
-        moveDrag(e.clientX, e.clientY, null);
-      });
+/* ===== 5. Pencarian & hasil cek area ===== */
+let lastCoverage = { city: 'Semua Lokasi', area: '' };
 
-      window.addEventListener('mouseup', endDrag);
+function setResult(badge, badgeCls, title, desc) {
+  const b = $('resultBadge');
+  b.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ' + badgeCls;
+  b.textContent = badge;
+  $('resultTitle').textContent = title;
+  $('resultDesc').textContent = desc;
+}
+function evaluateCoverage() {
+  const sel = $('citySelect').value;
+  const q = sanitizeText($('clusterInput').value, 120);
+  const cityLabel = sel === 'ALL' ? 'Semua Lokasi' : $('citySelect').selectedOptions[0].textContent;
+  $('summaryCity').textContent = cityLabel;
+  $('summaryArea').textContent = q || 'Belum diisi';
+  lastCoverage = { city: cityLabel, area: q };
+  $('autocompleteList').classList.add('hidden');
+  if (!q) {
+    setResult('Cari Area Kamu', 'bg-purple-100 text-purple-800', 'Pilih Kota atau Ketik Nama Perumahan Kamu', 'Hasil hanya indikasi awal; titik ODP dan kelayakan pemasangan diverifikasi admin.');
+    return;
+  }
+  const n = norm(q), pool = clusters.filter(function (x) { return inCity(x, sel); });
+  const exact = pool.filter(function (x) { return norm(x.name) === n; })[0];
+  const part = pool.filter(function (x) { return norm(x.name).indexOf(n) > -1; });
+  if (exact) {
+    setResult('Ditemukan', 'bg-lime-100 text-lime-800', exact.name + ' (' + exact.city + ')', 'Area ada di database' + (exact.status ? ' dengan status: ' + exact.status : '') + '. Kirim ke WhatsApp untuk verifikasi titik ODP.');
+  } else if (part.length) {
+    setResult('Mirip ' + part.length + ' lokasi', 'bg-amber-100 text-amber-800', 'Ada ' + part.length + ' area mirip dengan "' + q + '"', 'Contoh: ' + part.slice(0, 3).map(function (x) { return x.name; }).join(', ') + '. Pilih dari daftar atau kirim ke admin untuk dicek manual.');
+  } else {
+    setResult('Belum ada di database', 'bg-slate-200 text-slate-700', '"' + q + '" belum ditemukan', 'Belum tentu tidak tercover. Kirim lokasi ke admin untuk dicek langsung.');
+  }
+}
+function sendCoverageToWhatsApp() {
+  evaluateCoverage();
+  const a = lastCoverage.area || '(belum diisi)';
+  openWhatsAppGeneral('Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),\nsaya ingin cek area pemasangan WiFi MyRepublic.\n• Wilayah: *' + lastCoverage.city + '*\n• Area/Perumahan: *' + a + '*\n\nMohon dibantu cek jangkauan.');
+}
 
-      // Dukungan scroll horizontal trackpad / wheel
-      let wheelCooldown = false;
-      stage.addEventListener('wheel', function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
-          e.preventDefault();
-          if (wheelCooldown) return;
-          wheelCooldown = true;
-          slidePaketHemat(e.deltaX > 0 ? 1 : -1);
-          setTimeout(function () {
-            wheelCooldown = false;
-          }, 320);
-        }
-      }, { passive: false });
+(function () {
+  const input = $('clusterInput'), list = $('autocompleteList'), sel = $('citySelect');
+  if (!input) return;
+  function show() {
+    const q = norm(input.value);
+    list.innerHTML = '';
+    if (q.length < 2) { list.classList.add('hidden'); return; }
+    const hits = clusters.filter(function (x) { return inCity(x, sel.value) && norm(x.name).indexOf(q) > -1; }).slice(0, 8);
+    if (!hits.length) { list.classList.add('hidden'); return; }
+    hits.forEach(function (x) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'w-full text-left px-4 py-2.5 hover:bg-purple-50 text-sm cursor-pointer';
+      b.textContent = x.name + ' — ' + x.city;
+      b.addEventListener('click', function () { input.value = x.name; evaluateCoverage(); });
+      list.appendChild(b);
+    });
+    list.classList.remove('hidden');
+  }
+  input.addEventListener('input', show);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); evaluateCoverage(); } });
+  sel.addEventListener('change', function () { show(); evaluateCoverage(); });
+  document.addEventListener('click', function (e) {
+    if (!list.contains(e.target) && e.target !== input) list.classList.add('hidden');
+  });
+})();
 
-      window.addEventListener('resize', function () {
-        updatePaketHemat3D(0);
-      });
+/* ===== 6. Form cek area via WhatsApp ===== */
+(function () {
+  const f = $('cekAreaForm');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nama = sanitizeText($('nama').value, 80), wa = sanitizeText($('wa').value, 30);
+    const alamat = sanitizeText($('alamat').value, 160), paket = sanitizeText($('paketMinat').value, 160);
+    if (!nama || !wa || !alamat) return;
+    openWhatsAppGeneral([
+      'Halo Admin PasangWiFiKalsel (ID Sales: ' + SALES_ID + '),',
+      'saya ingin cek area pemasangan WiFi MyRepublic:',
+      '• Nama: ' + nama,
+      '• No WA: ' + wa,
+      '• Perumahan/Alamat: ' + alamat,
+      '• Paket diminati: ' + paket,
+      '',
+      'Mohon dibantu cek jangkauan dan prosesnya.'
+    ].join('\n'));
+  });
+})();
 
-      updatePaketHemat3D(0);
-    })();
+loadClusters();
 
-    // =========================================================================
-    // 1B. EFEK 3D INTERAKTIF PADA KARTU PAKET REGULER & MY GAMERS
-    // =========================================================================
-    (function initPackageCards3D() {
-      const tiltCards = document.querySelectorAll('.tilt-3d-card');
-      tiltCards.forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateY = x * 12;
-          const rotateX = -y * 12;
-          card.style.transform =
-            'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-6px) scale(1.015)';
-        });
-
-        card.addEventListener('mouseleave', function () {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
-        });
-      });
-    })();
-
-    // =========================================================================
-    // 2. MOBILE MENU & PACKAGE FILTER TABS
-// ... existing code ... -->
+  </script>
+</body>
+</html>
