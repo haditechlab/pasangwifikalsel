@@ -1176,20 +1176,20 @@
 
         <!-- BROWSEABLE CLUSTER DIRECTORY (FULL WIDTH) -->
         <div class="w-full mt-10 pt-8 border-t border-purple-100">
-          <div class="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
-            <div class="min-w-0 flex-1">
+          <div class="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+            <div class="min-w-0 flex-1 space-y-1.5">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="font-display font-extrabold text-lg sm:text-xl text-midnight">
+                <h3 class="font-display font-extrabold text-lg sm:text-xl text-midnight leading-tight">
                   Direktori Area &amp; Cluster dalam Database
                 </h3>
                 <span
                   id="directoryCountBadge"
-                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-lime-100 text-lime-800 border border-lime-200 shrink-0"
+                  class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold bg-lime-100 text-lime-800 border border-lime-200 shrink-0 whitespace-nowrap"
                 >
                   450+ lokasi
                 </span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Filter berdasarkan wilayah atau cari cepat nama perumahan/kelurahan. Klik kartu area untuk langsung
                 mengisi pencarian.
               </p>
@@ -1217,12 +1217,12 @@
                 maxlength="100"
                 placeholder="Filter cepat nama area..."
                 aria-label="Filter cepat nama area di direktori"
-                class="w-full rounded-full border border-purple-200 bg-lavender/60 focus:bg-white pl-9 pr-4 py-2 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+                class="w-full rounded-full border border-purple-200 bg-lavender/60 focus:bg-white pl-9 pr-4 py-2.5 text-xs sm:text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
               />
             </div>
           </div>
 
-          <!-- Directory City Filter Pills -->
+          <!-- Directory City Filter Pills (Dibangun Otomatis dari Data Google Sheet) -->
           <div
             class="w-full flex flex-wrap items-center gap-2 pb-2 mb-4"
             id="dirCityTabs"
@@ -1232,44 +1232,9 @@
             <button
               type="button"
               data-dir-city="ALL"
-              class="dir-tab active px-3.5 py-2 rounded-full text-xs font-bold bg-midnight text-white shadow-sm transition cursor-pointer"
+              class="dir-tab active px-4 py-2 rounded-full text-xs font-bold bg-midnight text-white shadow-sm transition cursor-pointer whitespace-nowrap"
             >
               Semua Wilayah
-            </button>
-            <button
-              type="button"
-              data-dir-city="Banjarmasin"
-              class="dir-tab px-3.5 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer"
-            >
-              Banjarmasin
-            </button>
-            <button
-              type="button"
-              data-dir-city="Banjarbaru"
-              class="dir-tab px-3.5 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer"
-            >
-              Banjarbaru
-            </button>
-            <button
-              type="button"
-              data-dir-city="Kab. Banjar I (Gambut &amp; Sekitarnya)"
-              class="dir-tab px-3.5 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer"
-            >
-              Kab. Banjar I (Gambut)
-            </button>
-            <button
-              type="button"
-              data-dir-city="Kab. Banjar II (Martapura &amp; Sekitarnya)"
-              class="dir-tab px-3.5 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer"
-            >
-              Kab. Banjar II (Martapura)
-            </button>
-            <button
-              type="button"
-              data-dir-city="Kab. Barito Kuala (Handil Bakti &amp; Sekitarnya)"
-              class="dir-tab px-3.5 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer"
-            >
-              Barito Kuala
             </button>
           </div>
 
@@ -4001,14 +3966,45 @@
       const norm = function (s) {
         return String(s || "")
           .toLowerCase()
+          .replace(/[.,()\-_/&]/g, " ")
           .replace(/\s+/g, " ")
           .trim();
       };
       function inCity(row, sel) {
         if (sel === "ALL") return true;
-        const a = norm(row.city),
-          b = norm(sel);
-        return a === b || (a && b.indexOf(a) === 0) || (a && a.indexOf(b) === 0);
+        const a = norm(row.city);
+        const b = norm(sel);
+        if (!a) return false;
+        if (a === b || a.indexOf(b) > -1 || b.indexOf(a) > -1) return true;
+
+        // Pencocokan fleksibel berdasarkan kata kunci wilayah di Google Sheet
+        if (b.indexOf("banjar i") > -1 || b.indexOf("gambut") > -1) {
+          return (
+            a.indexOf("banjar i") > -1 ||
+            a.indexOf("banjar 1") > -1 ||
+            a.indexOf("gambut") > -1 ||
+            a.indexOf("kertak hanyar") > -1 ||
+            a.indexOf("sungai tabuk") > -1
+          );
+        }
+        if (b.indexOf("banjar ii") > -1 || b.indexOf("martapura") > -1) {
+          return (
+            a.indexOf("banjar ii") > -1 ||
+            a.indexOf("banjar 2") > -1 ||
+            a.indexOf("martapura") > -1 ||
+            a.indexOf("astambul") > -1 ||
+            a.indexOf("karang intan") > -1
+          );
+        }
+        if (b.indexOf("barito kuala") > -1 || b.indexOf("handil bakti") > -1) {
+          return (
+            a.indexOf("barito kuala") > -1 ||
+            a.indexOf("batola") > -1 ||
+            a.indexOf("handil bakti") > -1 ||
+            a.indexOf("alalak") > -1
+          );
+        }
+        return false;
       }
       function setSheetStatus(ok, text) {
         const dot = $("sheetStatusDot"),
@@ -4048,10 +4044,45 @@
           })
           .then(function (txt) {
             const rows = parseCSV(txt);
-            const head = (rows.shift() || []).map(norm);
-            const iN = head.indexOf("name"),
-              iC = head.indexOf("city"),
-              iS = head.indexOf("status");
+            const rawHeader = rows[0] || [];
+            const head = rawHeader.map(norm);
+            const looksLikeHeader = head.some(function (h) {
+              return (
+                h === "name" ||
+                h === "city" ||
+                h === "status" ||
+                h.indexOf("nama") > -1 ||
+                h.indexOf("cluster") > -1 ||
+                h.indexOf("perumahan") > -1 ||
+                h.indexOf("kota") > -1 ||
+                h.indexOf("kab") > -1 ||
+                h.indexOf("wilayah") > -1
+              );
+            });
+            if (looksLikeHeader) rows.shift();
+
+            const iN = looksLikeHeader
+              ? head.findIndex(function (h) {
+                  return (
+                    h === "name" ||
+                    h.indexOf("nama") > -1 ||
+                    h.indexOf("cluster") > -1 ||
+                    h.indexOf("perumahan") > -1 ||
+                    h.indexOf("area") > -1
+                  );
+                })
+              : 0;
+            const iC = looksLikeHeader
+              ? head.findIndex(function (h) {
+                  return h === "city" || h.indexOf("kota") > -1 || h.indexOf("kab") > -1 || h.indexOf("wilayah") > -1;
+                })
+              : 1;
+            const iS = looksLikeHeader
+              ? head.findIndex(function (h) {
+                  return h === "status" || h.indexOf("ket") > -1 || h.indexOf("paket") > -1 || h.indexOf("kategori") > -1;
+                })
+              : 2;
+
             clusters = rows
               .map(function (r) {
                 return {
@@ -4064,6 +4095,7 @@
                 return x.name;
               });
             setSheetStatus(true, "✓ " + clusters.length + " Cluster & Perumahan Kalsel Terdata");
+            buildDynamicCityTabs();
             renderDirectory();
           })
           .catch(function () {
@@ -4081,12 +4113,93 @@
           });
       }
 
+      function buildDynamicCityTabs() {
+        const wrap = $("dirCityTabs");
+        const citySelect = $("citySelect");
+        if (!wrap) return;
+
+        // Kumpulkan wilayah unik langsung dari kolom city di Google Sheet
+        const cityMap = new Map();
+        clusters.forEach(function (x) {
+          const rawCity = String(x.city || "").trim();
+          if (!rawCity) return;
+          const key = norm(rawCity);
+          if (!cityMap.has(key)) {
+            cityMap.set(key, { label: rawCity, count: 0 });
+          }
+          cityMap.get(key).count += 1;
+        });
+
+        const uniqueCities = Array.from(cityMap.values());
+
+        // Sinkronkan juga dropdown pilihan kota di form pencarian
+        if (citySelect && uniqueCities.length) {
+          const prevVal = citySelect.value;
+          citySelect.innerHTML = '<option value="ALL">Semua Lokasi (Cari Lintas Kota/Kabupaten)</option>';
+          uniqueCities.forEach(function (item) {
+            const opt = document.createElement("option");
+            opt.value = item.label;
+            opt.textContent = item.label + " (" + item.count + ")";
+            citySelect.appendChild(opt);
+          });
+          if (Array.from(citySelect.options).some((o) => o.value === prevVal)) {
+            citySelect.value = prevVal;
+          }
+        }
+
+        // Bangun tombol tab wilayah dinamis sesuai isi Google Sheet
+        wrap.innerHTML = "";
+        const tabsData = [{ value: "ALL", label: "Semua Wilayah", count: clusters.length }].concat(
+          uniqueCities.map(function (c) {
+            return { value: c.label, label: c.label, count: c.count };
+          }),
+        );
+
+        if (!tabsData.some((t) => t.value === dirCity)) {
+          dirCity = "ALL";
+        }
+
+        tabsData.forEach(function (tab) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.dirCity = tab.value;
+          const isActive = dirCity === tab.value;
+          btn.className = isActive
+            ? "dir-tab active px-4 py-2 rounded-full text-xs font-bold bg-midnight text-white shadow-sm transition cursor-pointer whitespace-nowrap"
+            : "dir-tab px-4 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer whitespace-nowrap";
+          btn.setAttribute("aria-pressed", String(isActive));
+          btn.textContent = tab.label + " (" + tab.count + ")";
+
+          btn.addEventListener("click", function () {
+            dirCity = tab.value;
+            dirLimit = getInitialDirLimit();
+            wrap.querySelectorAll(".dir-tab").forEach(function (t) {
+              const on = t === btn;
+              t.className = on
+                ? "dir-tab active px-4 py-2 rounded-full text-xs font-bold bg-midnight text-white shadow-sm transition cursor-pointer whitespace-nowrap"
+                : "dir-tab px-4 py-2 rounded-full text-xs font-bold bg-lavender text-slate-700 hover:bg-purple-100 border border-purple-100 transition cursor-pointer whitespace-nowrap";
+              t.setAttribute("aria-pressed", String(on));
+            });
+            renderDirectory();
+          });
+
+          wrap.appendChild(btn);
+        });
+      }
+
       function getShortCityLabel(city) {
-        const c = String(city || "");
-        if (c.indexOf("Kab. Banjar I") === 0) return "Kab. Banjar I (Gambut)";
-        if (c.indexOf("Kab. Banjar II") === 0) return "Kab. Banjar II (Martapura)";
-        if (c.indexOf("Kab. Barito Kuala") === 0) return "Barito Kuala";
-        return c || "Kalsel";
+        return String(city || "Kalsel").trim();
+      }
+
+      function getShortCityLabel(city) {
+        const c = norm(city);
+        if (c.indexOf("banjar i") > -1 || c.indexOf("banjar 1") > -1 || c.indexOf("gambut") > -1)
+          return "Kab. Banjar I (Gambut)";
+        if (c.indexOf("banjar ii") > -1 || c.indexOf("banjar 2") > -1 || c.indexOf("martapura") > -1)
+          return "Kab. Banjar II (Martapura)";
+        if (c.indexOf("barito kuala") > -1 || c.indexOf("batola") > -1 || c.indexOf("handil bakti") > -1)
+          return "Barito Kuala";
+        return String(city || "Kalsel");
       }
 
       function getStatusBadgeStyle(status) {
